@@ -9,17 +9,6 @@ export type Experience = { id: string; period: string; title: string; detail: st
 export type UniversitySection = { id: string; sectionTitle: string; text: string; images?: ImageAsset[] }
 export type PortfolioFirestoreData = { projects: ProjectRecord[]; publications: Publication[]; experience: Experience[]; universityLife: UniversitySection[]; cvUrl?: string }
 
-const collections = ['projects', 'publications', 'experience', 'universityLife'] as const
-export async function fetchPortfolioData(): Promise<PortfolioFirestoreData> {
-  const entries = await Promise.all(collections.map(async (name) => {
-    const snapshot = await getDocs(collection(db, name))
-    return [name, snapshot.docs.map((item) => ({ id: item.id, ...item.data() }))] as const
-  }))
-  const settings = await getDocs(collection(db, 'settings'))
-  const cv = settings.docs.find((item) => item.id === 'site')?.data().cvUrl
-  return { ...Object.fromEntries(entries), cvUrl: typeof cv === 'string' ? cv : undefined } as PortfolioFirestoreData
-}
-
 const sampleImageUrl = 'https://drive.google.com/file/d/1APWYQHNRfaJYUeP3P-nyMh7VbBVa9Jhb/view'
 
 function resolveSeedItem<T extends Record<string, unknown>>(item: T): T {
@@ -37,9 +26,37 @@ const seedData = {
     { id: 'adaptive-lora', title: 'Adaptive LoRa telemetry in low-power networks', detail: 'Research poster · Connected Systems Lab · 2023', href: 'https://example.com' },
     { id: 'rf-note', title: 'Practical notes on compact RF front-ends', detail: 'Technical note · 2024', href: 'https://example.com' },
   ],
-  experience: [{ id: 'current-role', period: '2024—NOW', title: 'Embedded systems engineer', detail: 'Firmware, board bring-up, and connected hardware prototypes.', images: [sampleImageUrl] }, { id: 'lab-role', period: '2023—2024', title: 'Wireless sensing researcher', detail: 'Low-power telemetry experiments and RF measurement.', images: [sampleImageUrl] }],
+  experience: [{ id: 'current-role', period: '2024—NOW', title: 'Embedded systems engineer', detail: 'Firmware, board bring-up, and connected hardware prototypes.', place: 'Engineering Lab', images: [sampleImageUrl] }, { id: 'lab-role', period: '2023—2024', title: 'Wireless sensing researcher', detail: 'Low-power telemetry experiments and RF measurement.', place: 'Connected Systems Lab', images: [sampleImageUrl] }],
   universityLife: [{ id: 'clubs', sectionTitle: 'Clubs & communities', text: 'Technical clubs, student groups, and communities contributed to.', images: [sampleImageUrl] }, { id: 'leadership', sectionTitle: 'Events & leadership', text: 'Hackathons, workshops, organizing, awards, and campus initiatives.', images: [] }],
   settings: [{ id: 'site', cvUrl: 'https://drive.google.com/drive/u/0/folders/1fZ8qVk6rf1DbvwCHLXKMrezjxmGeHliG' }],
+}
+
+const collections = ['projects', 'publications', 'experience', 'universityLife'] as const
+
+export async function fetchPortfolioData(): Promise<PortfolioFirestoreData> {
+  try {
+    const entries = await Promise.all(collections.map(async (name) => {
+      const snapshot = await getDocs(collection(db, name))
+      return [name, snapshot.docs.map((item) => ({ id: item.id, ...item.data() }))] as const
+    }))
+    const settings = await getDocs(collection(db, 'settings'))
+    const cv = settings.docs.find((item) => item.id === 'site')?.data().cvUrl
+    const data = { ...Object.fromEntries(entries), cvUrl: typeof cv === 'string' ? cv : undefined } as PortfolioFirestoreData
+
+    if (data.projects && data.projects.length > 0) {
+      return data
+    }
+  } catch (error) {
+    console.warn('Firestore query failed (falling back to built-in seed data):', error)
+  }
+
+  return {
+    projects: seedData.projects as ProjectRecord[],
+    publications: seedData.publications,
+    experience: seedData.experience,
+    universityLife: seedData.universityLife,
+    cvUrl: seedData.settings[0]?.cvUrl,
+  }
 }
 
 export async function seedPortfolioData() { const batch = writeBatch(db); for (const [name, items] of Object.entries(seedData)) { const existing = await getDocs(collection(db, name)); if (!existing.empty) continue; for (const item of items) { const resolved = await resolveSeedItem(item); batch.set(doc(collection(db, name), item.id), { ...resolved, createdAt: serverTimestamp() }) } } await batch.commit() }

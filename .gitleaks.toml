@@ -1,0 +1,47 @@
+# ==============================================================================
+# Gitleaks Configuration & Allowlist
+# ==============================================================================
+# Reference: https://github.com/gitleaks/gitleaks
+
+title = "Gitleaks Configuration — Sahan Madusanka Engineering Portfolio"
+
+[allowlist]
+description = "Global allowlist for documentation placeholders, sample tokens, and public demo keys"
+
+# Stopwords: Exact strings or tokens that should never trigger an alert
+stopwords = [
+    "your-firebase-web-api-key",
+    "your-immersive-license-key",
+    "your-license-key",
+    "NEXT_PUBLIC_IMMERSIVE_KEY",
+    "your-secure-random-secret-key-min-32-chars",
+    "your-secure-jwt-secret-key",
+    "KFSN-SJRT-W8UC-VTCX",
+    "your-api-key",
+    "your-token",
+]
+
+# Regexes: Patterns matching documentation placeholders and non-sensitive identifiers
+regexes = [
+    '''(?i)your-[a-z0-9_-]+-key''',
+    '''(?i)your-[a-z0-9_-]+-secret''',
+    '''(?i)your-[a-z0-9_-]+-token''',
+    '''(?i)your-[a-z0-9_-]+-license''',
+    '''(?i)your-immersive-license-key''',
+    '''(?i)NEXT_PUBLIC_IMMERSIVE_KEY''',
+    '''(?i)example[a-z0-9_-]*key''',
+    '''(?i)placeholder[a-z0-9_-]*''',
+    '''KFSN-SJRT-W8UC-VTCX''',
+    '''gen-lang-client-[0-9]+''',
+    '''1:995232229730:web:[a-f0-9]+''',
+]
+
+# Paths: Files or directories containing non-secret documentation or example configs
+paths = [
+    '''\.env\.example$''',
+    '''\.gitleaksignore$''',
+    '''\.gitleaks\.toml$''',
+    '''docs/.*''',
+    '''public/.*\.glb$''',
+    '''model-creation/.*''',
+]
