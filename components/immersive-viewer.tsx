@@ -28,6 +28,23 @@ export function ImmersiveViewer({ mode = 'hero' }: { mode?: 'hero' | 'inspector'
             // Three.js coordinates: X = Pitch (tilt), Y = Yaw (turn/spin), Z = Roll
             scene.rotation.set(-45.56, 0, 0) // Turns 45° around the vertical Y axis
 
+            // 🔍 Limit Zoom Range (Max Zoom In & Max Zoom Out)
+            setTimeout(() => {
+              // Access R3F internal store attached to the scene
+              const r3fState = (scene as any).__r3f?.root?.getState?.()
+              const controls = r3fState?.controls
+              if (controls) {
+                // Option A: Fixed distance boundaries
+                controls.minDistance = 6.5 // 🛑 Closest zoom in limit (cannot pass 1.8 units)
+                controls.maxDistance = 13 // 🛑 Furthest zoom out limit (cannot pull back beyond 6.5 units)
+
+                // Option B: Dynamic relative boundaries based on initial fit distance
+                // const initialDist = controls.distance || 4.0
+                // controls.minDistance = Math.max(1.2, initialDist * 0.45) // e.g. 45% of initial distance
+                // controls.maxDistance = initialDist * 1.75                 // e.g. 175% of initial distance
+              }
+            }, 100) // Small delay allows the initial CameraFitter to finish its auto-framing
+
             scene.traverse((object: any) => {
               if (!object.isMesh) return
 

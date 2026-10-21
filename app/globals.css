@@ -576,11 +576,6 @@ h2 em {
   min-height: 450px;
   position: relative;
   overflow: hidden;
-  border: 1px solid var(--line);
-}
-
-.immersive-hero {
-  border: 1px solid var(--line);
 }
 
 .immersive-inspector {
@@ -1136,40 +1131,40 @@ h2 em {
   letter-spacing: -.04em;
 }
 
-  .space-list p,
-  .campus-grid p,
-  .cv-panel p {
+.space-list p,
+.campus-grid p,
+.cv-panel p {
   margin: 0;
   color: var(--ink-soft);
   font-size: 13px;
   line-height: 1.5;
-  }
+}
 
-  .experience-item {
+.experience-item {
   cursor: pointer;
   transition: background-color .2s ease;
-  }
+}
 
-  .experience-item:hover,
-  .experience-item:focus-visible {
+.experience-item:hover,
+.experience-item:focus-visible {
   background: color-mix(in srgb, var(--paper) 72%, var(--signal));
   outline: none;
-  }
+}
 
-  .experience-content {
+.experience-content {
   flex: 1;
   min-width: 0;
-  }
+}
 
-  .experience-content h4 {
+.experience-content h4 {
   margin: -.25rem 0 .75rem;
   color: var(--signal);
   font: 10px 'Courier New', monospace;
   font-weight: 400;
   text-transform: uppercase;
-  }
+}
 
-  .rich-text {
+.rich-text {
   color: var(--ink);
   line-height: 1.7;
 }
@@ -1200,7 +1195,7 @@ h2 em {
   grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
   gap: .75rem;
   margin-top: 1.25rem;
-  }
+}
 
 .experience-images img {
   display: block;
@@ -1216,9 +1211,9 @@ h2 em {
   outline-offset: -1px;
 }
 
-  .experience-item.expanded {
+.experience-item.expanded {
   background: color-mix(in srgb, var(--paper) 82%, var(--signal));
-  }
+}
 
 .space-list strong {
   margin-left: auto;
@@ -1340,7 +1335,7 @@ h2 em {
   outline-offset: -1px;
 }
 
-.campus-grid article > .campus-image:first-of-type {
+.campus-grid article>.campus-image:first-of-type {
   margin-top: 1.5rem;
 }
 
