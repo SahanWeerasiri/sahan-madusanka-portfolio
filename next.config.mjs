@@ -6,6 +6,9 @@ const nextConfig = {
   images: {
     unoptimized: true,
   },
+  env: {
+    apiKey: process.env.apiKey || process.env.NEXT_PUBLIC_FIREBASE_API_KEY || '',
+  },
 }
 
 export default nextConfig
