@@ -193,12 +193,18 @@ export default function Page() {
               <span>University of Moratuwa · Final Semester · CGPA 3.70</span>
             </div>
 
-            <h1 className="text-3xl sm:text-5xl lg:text-5xl font-extrabold tracking-tight text-[var(--foreground)] leading-[1.18]">
-              Engineering Hardware at the Intersection of{' '}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-teal-300 to-sky-400">
-                Circuits & Human Biology
-              </span>.
-            </h1>
+            <div className="space-y-2">
+              <p className="text-base sm:text-lg font-mono font-semibold text-[var(--signal)] flex items-center gap-2">
+                <span>Hi, I&apos;m Sahan Madusanka</span>
+                <span className="text-xl">👋</span>
+              </p>
+              <h1 className="text-3xl sm:text-5xl lg:text-5xl font-extrabold tracking-tight text-[var(--foreground)] leading-[1.18]">
+                Engineering Hardware at the Intersection of{' '}
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-teal-300 to-sky-400">
+                  Circuits & Human Biology
+                </span>.
+              </h1>
+            </div>
 
             <p className="text-[var(--ink-soft)] text-sm sm:text-base leading-relaxed max-w-2xl">
               {siteConfig.intro}
