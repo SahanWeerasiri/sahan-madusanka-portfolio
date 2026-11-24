@@ -127,3 +127,8 @@ compile_commands.json
 
 # ─── 3D Model Local Artifacts ────────────────────────────────────────────────
 model-creation/*.glb
+
+# ─── Imported Unpacked Archives ──────────────────────────────────────────────
+engineering-portfolio/
+engineering-portfolio.zip
+

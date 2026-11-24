@@ -5,6 +5,7 @@ import './globals.css'
 export const metadata: Metadata = {
   title: 'Sahan Madusanka — Electronics & Telecommunication Engineer',
   description: 'Portfolio of Sahan Madusanka, an electronic and telecommunication engineer focused on embedded systems, RF engineering, DSP, and IoT.',
+  referrer: 'no-referrer',
   generator: 'Next.js',
   icons: {
     icon: [
@@ -39,7 +40,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" data-theme="cyan">
+    <html lang="en" data-theme="cyan" data-mode="light">
       <body className="antialiased">
         {children}
         {process.env.NODE_ENV === 'production' && <Analytics />}

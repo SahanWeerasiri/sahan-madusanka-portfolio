@@ -1,9 +1,11 @@
-export type ProjectCategory = 'Embedded' | 'Telecom' | 'DSP' | 'IoT'
+export const projectCategories = ['PCB Designing', 'Circuit Designing', 'Medical Instrumentation', 'Human Computer Interaction (HCI)', 'FPGA', 'Wearables', 'Robotics', 'BioSignal Processing'] as const
+export type ProjectCategory = (typeof projectCategories)[number]
 
 export interface Project {
   id: string
   title: string
-  category: ProjectCategory
+  category?: string
+  categories?: ProjectCategory[]
   summary: string
   metrics: { label: string; value: string }[]
   tags: string[]
@@ -35,19 +37,19 @@ export const meshBindings: MeshBinding = {
 }
 
 export const modelConfig = {
-  heroModelUrl: '/models/sahan_madusanka_biomed2.glb',
+  heroModelUrl: '/models/sahan_madusanka_biomed.glb',
   inspectorModelUrl: '/models/bm1.glb',
   immersiveKeyEnv: 'KFSN-SJRT-W8UC-VTCX',
 }
 
-export const categories: Array<'All' | ProjectCategory> = ['All', 'Embedded', 'Telecom', 'DSP', 'IoT']
+export const categories = ['All', ...projectCategories] as const
 export const navItems = [
   { label: 'Home', href: '#home' },
   { label: 'Projects', href: '#projects' },
   { label: 'Publications', href: '#publications' },
   { label: 'CV', href: '#cv' },
   { label: 'Experience', href: '#experience' },
-  { label: 'University life', href: '#university-life' },
+  { label: 'Achievements', href: '#university-life' },
 ]
 
 export const meshIds = Object.keys(meshBindings)
