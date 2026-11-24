@@ -5,9 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start",
-    "generate:model": "python3 model-creation/generate_biomed_core.py",
-    "generate:dna": "python3 model-creation/generate_dna_helix.py"
+    "start": "next start"
   },
   "dependencies": {
     "@base-ui/react": "^1.5.0",

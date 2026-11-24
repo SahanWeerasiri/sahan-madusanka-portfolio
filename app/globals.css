@@ -296,6 +296,22 @@
   --modal-backdrop: #101819cc;
 }
 
+[data-mode="dark"] {
+  color-scheme: dark;
+  --background: var(--dark-bg);
+  --foreground: var(--dark-text);
+  --paper: var(--dark-paper);
+  --ink-soft: var(--dark-text-soft);
+  --line: var(--dark-line);
+  --contact-text: var(--dark-text);
+  --contact-eyebrow: var(--signal);
+  --contact-line: var(--dark-line);
+  --skills-muted: var(--dark-muted);
+  --skills-line: var(--dark-line);
+  --inspector-bg: var(--dark-paper);
+  --modal-backdrop: color-mix(in srgb, var(--dark-bg) 84%, transparent);
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -419,6 +435,31 @@ button {
   background: transparent;
 }
 
+.theme-toggle {
+  align-items: center;
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--foreground);
+  cursor: pointer;
+  display: inline-flex;
+  height: 38px;
+  justify-content: center;
+  transition: background-color .2s ease, border-color .2s ease, color .2s ease;
+  width: 38px;
+}
+
+.theme-toggle:hover {
+  background: var(--paper);
+  border-color: var(--signal);
+  color: var(--signal);
+}
+
+.theme-toggle:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 3px;
+}
+
 .eyebrow {
   color: var(--signal);
   font: 11px 'Courier New', monospace;
@@ -465,7 +506,27 @@ h2 em {
   display: flex;
   gap: 1.5rem;
   align-items: center;
-  margin: 2.5rem 0 4rem;
+  margin: 2.5rem 0 1.5rem;
+}
+
+.cv-upload-control {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: .55rem;
+  margin-bottom: 2.5rem;
+}
+
+.cv-upload-control button:disabled {
+  cursor: wait;
+  opacity: .6;
+}
+
+.cv-upload-control p {
+  max-width: 34rem;
+  color: var(--ink-soft);
+  font-size: .8rem;
+  line-height: 1.5;
 }
 
 .button {
@@ -512,6 +573,21 @@ h2 em {
 
 .hero-visual {
   position: relative;
+}
+
+.hero-photo {
+  display: block;
+  width: 100%;
+  max-height: min(76vh, 660px);
+  object-fit: contain;
+  object-position: center;
+  background: var(--paper);
+  border-radius: 3px;
+  mix-blend-mode: multiply;
+}
+
+[data-mode="dark"] .hero-photo {
+  mix-blend-mode: normal;
 }
 
 .visual-caption {
@@ -580,7 +656,6 @@ h2 em {
 
 .immersive-inspector {
   min-height: 560px;
-  border: 1px solid var(--line);
 }
 
 .immersive-grid {
@@ -822,6 +897,33 @@ h2 em {
   gap: 1.7rem;
   border-bottom: 1px solid var(--line);
   margin-bottom: 2rem;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.project-category-action {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin: -1rem 0 1.5rem;
+}
+
+.project-category-action button:disabled {
+  cursor: wait;
+  opacity: .6;
+}
+
+.project-category-action p {
+  color: var(--ink-soft);
+  font-size: .8rem;
+  line-height: 1.5;
+}
+
+.filter-row button {
+  flex: 0 0 auto;
+  white-space: nowrap;
 }
 
 .filter-row button {
@@ -876,6 +978,12 @@ h2 em {
   font: 10px 'Courier New', monospace;
   color: var(--signal);
   text-transform: uppercase;
+}
+
+.project-category {
+  max-width: 78%;
+  text-align: right;
+  line-height: 1.45;
 }
 
 .project-card h3 {
@@ -1131,40 +1239,40 @@ h2 em {
   letter-spacing: -.04em;
 }
 
-.space-list p,
-.campus-grid p,
-.cv-panel p {
+  .space-list p,
+  .campus-grid p,
+  .cv-panel p {
   margin: 0;
   color: var(--ink-soft);
   font-size: 13px;
   line-height: 1.5;
-}
+  }
 
-.experience-item {
+  .experience-item {
   cursor: pointer;
   transition: background-color .2s ease;
-}
+  }
 
-.experience-item:hover,
-.experience-item:focus-visible {
+  .experience-item:hover,
+  .experience-item:focus-visible {
   background: color-mix(in srgb, var(--paper) 72%, var(--signal));
   outline: none;
-}
+  }
 
-.experience-content {
+  .experience-content {
   flex: 1;
   min-width: 0;
-}
+  }
 
-.experience-content h4 {
+  .experience-content h4 {
   margin: -.25rem 0 .75rem;
   color: var(--signal);
   font: 10px 'Courier New', monospace;
   font-weight: 400;
   text-transform: uppercase;
-}
+  }
 
-.rich-text {
+  .rich-text {
   color: var(--ink);
   line-height: 1.7;
 }
@@ -1195,7 +1303,7 @@ h2 em {
   grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
   gap: .75rem;
   margin-top: 1.25rem;
-}
+  }
 
 .experience-images img {
   display: block;
@@ -1211,9 +1319,9 @@ h2 em {
   outline-offset: -1px;
 }
 
-.experience-item.expanded {
+  .experience-item.expanded {
   background: color-mix(in srgb, var(--paper) 82%, var(--signal));
-}
+  }
 
 .space-list strong {
   margin-left: auto;
@@ -1335,7 +1443,7 @@ h2 em {
   outline-offset: -1px;
 }
 
-.campus-grid article>.campus-image:first-of-type {
+.campus-grid article > .campus-image:first-of-type {
   margin-top: 1.5rem;
 }
 
