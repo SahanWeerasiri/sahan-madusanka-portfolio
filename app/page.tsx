@@ -41,7 +41,7 @@ export default function Page() {
     <main className="portfolio-app">
       <header className="site-header">
         <button className="wordmark" onClick={() => selectTab('home')}>
-          <img src="/logo.png" alt="Sahan Madusanka" />
+          <img src="/logo.svg" alt="Sahan Madusanka" />
         </button>
         <nav className={menuOpen ? 'nav-open' : ''}>
           {navItems.map((item) => (
