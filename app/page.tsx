@@ -22,6 +22,7 @@ import {
 } from 'lucide-react'
 import {
   cvAthletics,
+  cvBlogs,
   cvCertifications,
   cvCompetitions,
   cvCoursework,
@@ -121,32 +122,134 @@ export default function Page() {
       </header>
 
       <div className="tab-stage">
-        {/* ==================== HOME / HERO ==================== */}
-        <section className="hero section-pad tab-panel" id="home" hidden={activeTab !== 'home'}>
-          <div className="hero-copy">
-            <h2>Hi,</h2>
-            <br />
-            <h1>
-              I&apos;m <em>{cvProfile.name}</em>
-            </h1>
-            <p className="hero-intro">{cvProfile.summary}</p>
-            <div className="hero-actions">
-              <button className="button button-solid" onClick={() => selectTab('projects')}>
-                Explore my work <ArrowDownRight size={16} />
-              </button>
-              <button className="text-link" onClick={() => selectTab('contact')}>
-                Let&apos;s talk <ArrowUpRight size={16} />
-              </button>
+        {/* ==================== HOME / HERO & BLOGS ==================== */}
+        <div className="tab-panel" id="home" hidden={activeTab !== 'home'}>
+          <section className="hero section-pad">
+            <div className="hero-copy">
+              <h1>
+                I&apos;m <em>{cvProfile.name}</em>
+              </h1>
+              <p className="hero-intro">{cvProfile.summary}</p>
+              <div className="hero-actions">
+                <button className="button button-solid" onClick={() => selectTab('projects')}>
+                  Explore my work <ArrowDownRight size={16} />
+                </button>
+                <button className="text-link" onClick={() => selectTab('contact')}>
+                  Let&apos;s talk <ArrowUpRight size={16} />
+                </button>
+              </div>
+
+              {/* Latest Technical Writing Callout directly visible in first look */}
+              {cvBlogs.length > 0 && (
+                <div className="hero-featured-article">
+                  <div className="hero-featured-header">
+                    <span className="hero-featured-label">
+                      <span className="live-dot" /> LATEST WRITING
+                    </span>
+                    <a
+                      href="#home-blogs"
+                      onClick={(e) => {
+                        e.preventDefault()
+                        document.getElementById('home-blogs')?.scrollIntoView({ behavior: 'smooth' })
+                      }}
+                      className="hero-view-all-link"
+                    >
+                      View details ↓
+                    </a>
+                  </div>
+                  <a
+                    href={cvBlogs[0].href}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="hero-article-card"
+                    title="Read on Medium"
+                  >
+                    {cvBlogs[0].thumbnail && (
+                      <img
+                        src={cvBlogs[0].thumbnail}
+                        alt={cvBlogs[0].title}
+                        className="hero-article-thumb"
+                      />
+                    )}
+                    <div className="hero-article-body">
+                      <span className="hero-article-title">{cvBlogs[0].title}</span>
+                      <span className="hero-article-meta">
+                        {cvBlogs[0].venue} · {cvBlogs[0].readTime} <ArrowUpRight size={12} />
+                      </span>
+                    </div>
+                  </a>
+                </div>
+              )}
             </div>
-          </div>
-          <div className="hero-visual">
-            <img
-              className="hero-photo"
-              src="/hero-image.jpeg"
-              alt="Sahan Madusanka standing beside a colorful sculpture in front of a modern campus building"
-            />
-          </div>
-        </section>
+            <div className="hero-visual">
+              <img
+                className="hero-photo"
+                src="/hero-image.jpeg"
+                alt="Sahan Madusanka standing beside a colorful sculpture in front of a modern campus building"
+              />
+            </div>
+          </section>
+
+          {/* Technical Blogs on Home */}
+          <section
+            id="home-blogs"
+            className="portfolio-space section-pad home-blogs-section"
+            style={{ borderTop: '1px solid var(--line)', paddingTop: '2.25rem' }}
+          >
+            <div className="section-heading">
+              <span className="eyebrow">Technical Articles</span>
+              <h2>Featured Blogs</h2>
+            </div>
+            <div className="publication-grid">
+              {cvBlogs.map((item, index) => {
+                const thumbSrc = item.thumbnail || null
+                return (
+                  <article className={`blog-card ${thumbSrc ? 'has-thumb' : ''}`} key={item.id}>
+                    {thumbSrc && (
+                      <a
+                        href={item.href}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="blog-thumb-link"
+                      >
+                        <img
+                          src={thumbSrc}
+                          alt={item.title}
+                          className="blog-thumb-img"
+                        />
+                      </a>
+                    )}
+                    <div className="blog-content">
+                      <div className="blog-top">
+                        <span className="blog-index">0{index + 1}</span>
+                        {item.badge && <span className="blog-badge">{item.badge}</span>}
+                        {item.venue && <span className="blog-badge">{item.venue}</span>}
+                        {item.readTime && <span className="blog-read-time">{item.readTime}</span>}
+                      </div>
+                      <h3 className="blog-title">
+                        <a href={item.href} target="_blank" rel="noreferrer">
+                          {item.title}
+                        </a>
+                      </h3>
+                      {item.summary && <p className="blog-summary">{item.summary}</p>}
+                      <p className="blog-detail">{item.detail}</p>
+                      <div className="blog-footer">
+                        <a
+                          className="blog-cta"
+                          href={item.href}
+                          target="_blank"
+                          rel="noreferrer"
+                        >
+                          Read on Medium <ArrowUpRight size={14} />
+                        </a>
+                      </div>
+                    </div>
+                  </article>
+                )
+              })}
+            </div>
+          </section>
+        </div>
 
         {/* ==================== PROJECTS ==================== */}
         <section className="work section-pad tab-panel" id="projects" hidden={activeTab !== 'projects'}>
@@ -165,8 +268,8 @@ export default function Page() {
                   {category === 'All'
                     ? cvProjects.length
                     : cvProjects.filter((project) =>
-                        project.categories?.includes(category as Exclude<typeof category, 'All'>)
-                      ).length}
+                      project.categories?.includes(category as Exclude<typeof category, 'All'>)
+                    ).length}
                 </sup>
               </button>
             ))}
@@ -260,10 +363,11 @@ export default function Page() {
           </div>
         </section>
 
-        {/* ==================== PUBLICATIONS & BLOGS ==================== */}
+        {/* ==================== PUBLICATIONS ==================== */}
         <section className="portfolio-space section-pad tab-panel" id="publications" hidden={activeTab !== 'publications'}>
           <div className="section-heading">
-            <h2>Publications &amp; Blogs</h2>
+            <span className="eyebrow">Peer-Reviewed Research</span>
+            <h2>Publications</h2>
           </div>
           <div className="publication-grid">
             {cvPublications.map((item, index) => {
@@ -272,8 +376,8 @@ export default function Page() {
                 <article className={`blog-card ${thumbSrc ? 'has-thumb' : ''}`} key={item.id}>
                   {thumbSrc && (
                     <a
-                      href={item.href || '#'}
-                      target={item.href ? '_blank' : undefined}
+                      href={item.href}
+                      target="_blank"
                       rel="noreferrer"
                       className="blog-thumb-link"
                     >
@@ -289,7 +393,6 @@ export default function Page() {
                       <span className="blog-index">0{index + 1}</span>
                       {item.badge && <span className="blog-badge">{item.badge}</span>}
                       {item.venue && <span className="blog-badge">{item.venue}</span>}
-                      {item.readTime && <span className="blog-read-time">{item.readTime}</span>}
                     </div>
                     <h3 className="blog-title">
                       {item.href ? (
@@ -300,8 +403,10 @@ export default function Page() {
                         item.title
                       )}
                     </h3>
+                    <p className="blog-detail" style={{ fontFamily: 'monospace', fontSize: '0.85rem', color: 'var(--signal)' }}>
+                      {item.detail}
+                    </p>
                     {item.summary && <p className="blog-summary">{item.summary}</p>}
-                    <p className="blog-detail">{item.detail}</p>
                     {item.href && (
                       <div className="blog-footer">
                         <a
@@ -310,8 +415,7 @@ export default function Page() {
                           target="_blank"
                           rel="noreferrer"
                         >
-                          Read {item.venue === 'Medium' ? 'on Medium' : 'Publication'}{' '}
-                          <ArrowUpRight size={14} />
+                          View Paper via DOI <ArrowUpRight size={14} />
                         </a>
                       </div>
                     )}
@@ -388,31 +492,64 @@ export default function Page() {
                 <p>International awards and global research conference recognition.</p>
               </div>
 
-              {cvRecognitions.map((recognition) => (
-                <div className="spotlight-card" key={recognition.id}>
-                  <div className="spotlight-top">
-                    <span className="spotlight-badge">{recognition.badge}</span>
-                    <span className="spotlight-year">{recognition.year}</span>
-                  </div>
-                  <h4>{recognition.title}</h4>
-                  <p className="spotlight-subtitle">{recognition.subtitle}</p>
-                  <p className="spotlight-event">{recognition.event}</p>
-                  <p className="spotlight-desc">{recognition.description}</p>
-                  {recognition.link && (
-                    <div style={{ marginTop: '0.75rem' }}>
-                      <a
-                        href={recognition.link}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="blog-cta"
-                        style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', fontSize: '0.82rem' }}
-                      >
-                        View Post on LinkedIn <ArrowUpRight size={13} />
-                      </a>
+              {cvRecognitions.map((recognition) => {
+                const hasImg = Boolean(recognition.image)
+                return (
+                  <div
+                    className={`spotlight-card ${hasImg ? 'has-media' : ''}`}
+                    key={recognition.id}
+                  >
+                    <div className="spotlight-info">
+                      <div className="spotlight-top">
+                        <span className="spotlight-badge">{recognition.badge}</span>
+                        <span className="spotlight-year">{recognition.year}</span>
+                      </div>
+                      <h4>{recognition.title}</h4>
+                      <p className="spotlight-subtitle">{recognition.subtitle}</p>
+                      <p className="spotlight-event">{recognition.event}</p>
+                      <p className="spotlight-desc">{recognition.description}</p>
+                      {recognition.link && (
+                        <div style={{ marginTop: '0.75rem' }}>
+                          <a
+                            href={recognition.link}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="blog-cta"
+                            style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', fontSize: '0.82rem' }}
+                          >
+                            View Post on LinkedIn <ArrowUpRight size={13} />
+                          </a>
+                        </div>
+                      )}
                     </div>
-                  )}
-                </div>
-              ))}
+                    {recognition.image && (
+                      <div className="spotlight-media">
+                        {recognition.link ? (
+                          <a
+                            href={recognition.link}
+                            target="_blank"
+                            rel="noreferrer"
+                            title="View post on LinkedIn"
+                            style={{ display: 'block' }}
+                          >
+                            <img
+                              src={recognition.image}
+                              alt={recognition.title}
+                              className="spotlight-img"
+                            />
+                          </a>
+                        ) : (
+                          <img
+                            src={recognition.image}
+                            alt={recognition.title}
+                            className="spotlight-img"
+                          />
+                        )}
+                      </div>
+                    )}
+                  </div>
+                )
+              })}
             </div>
 
             {/* Competitions & Robotics */}
@@ -435,18 +572,29 @@ export default function Page() {
                     <p className="achieve-organizer">{comp.organizer}</p>
                     {comp.description && <p className="achieve-desc">{comp.description}</p>}
                     {comp.image && (
-                      <img
-                        src={comp.image}
-                        alt={`${comp.title}`}
-                        style={{
-                          width: '100%',
-                          height: '180px',
-                          objectFit: 'cover',
-                          borderRadius: '6px',
-                          marginTop: '0.75rem',
-                          border: '1px solid var(--line)',
-                        }}
-                      />
+                      <div className="achieve-img-wrap">
+                        {comp.link ? (
+                          <a
+                            href={comp.link}
+                            target="_blank"
+                            rel="noreferrer"
+                            style={{ display: 'block', height: '100%' }}
+                            title="View announcement"
+                          >
+                            <img
+                              src={comp.image}
+                              alt={comp.title}
+                              className="achieve-img"
+                            />
+                          </a>
+                        ) : (
+                          <img
+                            src={comp.image}
+                            alt={comp.title}
+                            className="achieve-img"
+                          />
+                        )}
+                      </div>
                     )}
                     {comp.link && (
                       <div style={{ marginTop: 'auto', paddingTop: '0.75rem' }}>
@@ -757,120 +905,134 @@ export default function Page() {
         <div className="project-modal-backdrop" role="presentation" onClick={() => setSelectedProject(null)}>
           <dialog open className="project-modal" aria-labelledby="project-title" onClick={(event) => event.stopPropagation()}>
             <button className="modal-close" onClick={() => setSelectedProject(null)} aria-label="Close project details">
-              <X />
+              <X size={18} />
             </button>
-            <p className="eyebrow">{projectCategoryText(selectedProject)} · {selectedProject.year}</p>
-            <h2 id="project-title">{selectedProject.title}</h2>
-            <p style={{ color: 'var(--signal)', fontWeight: 500, marginBottom: '1rem' }}>
-              {selectedProject.subtitle}
-            </p>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.65rem', margin: '1rem 0 1.5rem' }}>
-              {selectedProject.description.map((bullet, idx) => (
-                <p key={idx} style={{ margin: 0, lineHeight: 1.6, color: 'var(--ink-soft)' }}>
-                  • {bullet}
-                </p>
-              ))}
-            </div>
 
+            {/* Modal Header */}
+            <header className="modal-header">
+              <span className="eyebrow">{projectCategoryText(selectedProject)} · {selectedProject.year}</span>
+              <h2 id="project-title">{selectedProject.title}</h2>
+              {selectedProject.subtitle && (
+                <p className="modal-subtitle">{selectedProject.subtitle}</p>
+              )}
+            </header>
+
+            {/* Metrics Grid */}
             {selectedProject.metrics?.length > 0 && (
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))', gap: '0.75rem', margin: '1.25rem 0' }}>
+              <div className="modal-metrics-grid">
                 {selectedProject.metrics.map((m, idx) => (
-                  <div key={idx} style={{ padding: '0.75rem 1rem', background: 'var(--background)', border: '1px solid var(--line)', borderRadius: '4px' }}>
-                    <div style={{ font: '11px monospace', color: 'var(--signal)', textTransform: 'uppercase' }}>{m.label}</div>
-                    <div style={{ fontWeight: 600, fontSize: '0.95rem', marginTop: '0.2rem' }}>{m.value}</div>
+                  <div key={idx} className="modal-metric-card">
+                    <span className="modal-metric-label">{m.label}</span>
+                    <span className="modal-metric-value">{m.value}</span>
                   </div>
                 ))}
               </div>
             )}
 
-            {selectedProject.images && selectedProject.images.length > 0 && (
-              <div className="modal-gallery">
-                {selectedProject.images.map((image, imageIndex) => (
-                  <img
-                    src={image}
-                    alt={`${selectedProject.title} detail ${imageIndex + 1}`}
-                    key={`${selectedProject.id}-detail-${imageIndex}`}
-                  />
+            {/* Description Bullets */}
+            <div className="modal-body-section">
+              <span className="modal-section-title">Key Engineering Highlights</span>
+              <ul className="modal-bullet-list">
+                {selectedProject.description.map((bullet, idx) => (
+                  <li key={idx} className="modal-bullet-item">
+                    <span className="bullet-point">▸</span>
+                    <span>{bullet}</span>
+                  </li>
                 ))}
+              </ul>
+            </div>
+
+            {/* Gallery */}
+            {selectedProject.images && selectedProject.images.length > 0 && (
+              <div className="modal-body-section">
+                <span className="modal-section-title">Gallery &amp; Hardware Artifacts</span>
+                <div className="modal-gallery">
+                  {selectedProject.images.map((image, imageIndex) => (
+                    <a
+                      href={image}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="modal-gallery-thumb"
+                      key={`${selectedProject.id}-detail-${imageIndex}`}
+                      title="Click to view full image"
+                    >
+                      <img
+                        src={image}
+                        alt={`${selectedProject.title} detail ${imageIndex + 1}`}
+                      />
+                      <span className="gallery-overlay-badge">
+                        <ExternalLink size={12} />
+                      </span>
+                    </a>
+                  ))}
+                </div>
               </div>
             )}
 
-            <div className="tags" style={{ marginTop: '1.25rem' }}>
-              {selectedProject.tags.map((tag) => (
-                <span key={tag}>{tag}</span>
-              ))}
-            </div>
+            {/* Tags */}
+            {selectedProject.tags?.length > 0 && (
+              <div className="modal-body-section">
+                <span className="modal-section-title">Domain &amp; Tools</span>
+                <div className="tags modal-tags">
+                  {selectedProject.tags.map((tag) => (
+                    <span key={tag}>{tag}</span>
+                  ))}
+                </div>
+              </div>
+            )}
 
+            {/* Action Buttons */}
             {(selectedProject.githubUrl ||
               selectedProject.articleUrl ||
               selectedProject.videoUrl ||
               selectedProject.canvaUrl) && (
-              <div
-                style={{
-                  marginTop: '1.5rem',
-                  paddingTop: '1rem',
-                  borderTop: '1px solid var(--line)',
-                  display: 'flex',
-                  gap: '0.75rem',
-                  flexWrap: 'wrap',
-                }}
-              >
-                {selectedProject.githubUrl && (
-                  <a
-                    className="button button-solid"
-                    href={selectedProject.githubUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem' }}
-                  >
-                    <Code2 size={16} /> Repository <ExternalLink size={14} />
-                  </a>
-                )}
-                {selectedProject.articleUrl && (
-                  <a
-                    className="button button-solid"
-                    href={selectedProject.articleUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem' }}
-                  >
-                    <BookOpen size={16} /> Medium Article <ExternalLink size={14} />
-                  </a>
-                )}
-                {selectedProject.videoUrl && (
-                  <a
-                    className="button"
-                    style={{
-                      border: '1px solid var(--line)',
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      gap: '0.5rem',
-                    }}
-                    href={selectedProject.videoUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    <ExternalLink size={16} /> YouTube Demo
-                  </a>
-                )}
-                {selectedProject.canvaUrl && (
-                  <a
-                    className="button"
-                    style={{
-                      border: '1px solid var(--line)',
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      gap: '0.5rem',
-                    }}
-                    href={selectedProject.canvaUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    <ExternalLink size={16} /> Canva Presentation
-                  </a>
-                )}
-              </div>
-            )}
+                <div className="modal-actions-bar">
+                  {selectedProject.githubUrl && (
+                    <a
+                      className="button button-solid"
+                      href={selectedProject.githubUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem' }}
+                    >
+                      <Code2 size={15} /> Code Repository <ExternalLink size={13} />
+                    </a>
+                  )}
+                  {selectedProject.articleUrl && (
+                    <a
+                      className="button button-solid"
+                      href={selectedProject.articleUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem' }}
+                    >
+                      <BookOpen size={15} /> Medium Article <ExternalLink size={13} />
+                    </a>
+                  )}
+                  {selectedProject.videoUrl && (
+                    <a
+                      className="button modal-outline-btn"
+                      href={selectedProject.videoUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem' }}
+                    >
+                      <ExternalLink size={15} /> Video Demo
+                    </a>
+                  )}
+                  {selectedProject.canvaUrl && (
+                    <a
+                      className="button modal-outline-btn"
+                      href={selectedProject.canvaUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem' }}
+                    >
+                      <ExternalLink size={15} /> Presentation
+                    </a>
+                  )}
+                </div>
+              )}
           </dialog>
         </div>
       )}

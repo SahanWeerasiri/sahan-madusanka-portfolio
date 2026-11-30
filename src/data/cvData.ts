@@ -17,6 +17,19 @@ export interface ProjectItem {
   order: number
 }
 
+export interface BlogItem {
+  id: string
+  title: string
+  detail: string
+  venue: string
+  href: string
+  thumbnail?: string
+  summary?: string
+  readTime?: string
+  badge?: string
+  order: number
+}
+
 export interface PublicationItem {
   id: string
   title: string
@@ -57,6 +70,7 @@ export interface RecognitionItem {
   year: string
   description: string
   badge: string
+  image?: string
   link?: string
 }
 
@@ -145,10 +159,10 @@ export const cvEducation: EducationItem[] = [
     degree: 'G.C.E Advanced Level Examination 2021 (Physical Science: Combined Mathematics, Physics , Chemistry)',
     period: '2008 - 2021',
     location: 'Panadura , Sri Lanka',
-    status: '3A’s · Z-Score : 2.4156 · District Rank: 11 / Island Rank : 243 out of 31000 candidates',
+    status: '3A’s · Z-Score : 2.4156 · District Rank: 11 / Island Rank : 243 out of 51000 candidates',
     highlights: [
       'Passed with 3A’s in Combined Mathematics, Physics, and Chemistry.',
-      'Z-Score : 2.4156 | District Rank: 11 / Island Rank : 243 out of 31,000 candidates.',
+      'Z-Score : 2.4156 | District Rank: 11 / Island Rank : 243 out of 51,000 candidates.',
       'Recognized as Best academic Performer in 2020 & 2021 in Science Section.',
     ],
   },
@@ -158,7 +172,7 @@ export const cvExperience: ExperienceItem[] = [
   {
     id: 'uom-undergraduate-experience',
     period: '2023 - Present',
-    title: 'Undergraduate',
+    title: 'Undergraduate, Department of Electronic and Telecommunication Engineering',
     place: 'University of Moratuwa, Sri Lanka',
     detail:
       'Electronic and Telecommunication Engineering undergraduate at the University of Moratuwa, Sri Lanka, specialising in Electronics and Biomedical Engineering.',
@@ -237,6 +251,7 @@ export const cvProjects: ProjectItem[] = [
     ],
     tags: ['Analog Circuit Design', 'Mixed-Signal PCB', 'TMUX1111', 'TLV9064', 'ESP32', 'Noise Reduction'],
     images: [
+      '/images/projects/chopper-amplifier/diagram.png',
       '/images/projects/chopper-amplifier/3d-view.jpg',
       '/images/projects/chopper-amplifier/copper-layer.jpg',
       '/images/projects/chopper-amplifier/top-layer.jpg',
@@ -264,6 +279,9 @@ export const cvProjects: ProjectItem[] = [
     ],
     tags: ['Zynq-7000', 'DDR3', 'Gigabit Ethernet', 'RTL8211F', 'Signal Integrity', 'Altium'],
     order: 3,
+    images: [
+      '/images/projects/zynq/img.jpeg'
+    ]
   },
   {
     id: 'emg-imu-biofeedback',
@@ -290,8 +308,11 @@ export const cvProjects: ProjectItem[] = [
       { label: 'Haptics', value: 'DRV2605L + LRAs' },
     ],
     tags: ['STM32H745', 'ADS1299', 'BLE', 'HCI', 'DRV2605L', '6-Layer PCB', 'Wearables'],
-    canvaUrl: 'https://canva.link/h1td35nkyhusalb',
+    // canvaUrl: 'https://canva.link/h1td35nkyhusalb',
     order: 4,
+    images: [
+      '/images/projects/final/image.png'
+    ]
   },
   {
     id: 'analog-ecg-monitor',
@@ -372,7 +393,20 @@ export const cvProjects: ProjectItem[] = [
   },
 ]
 
-export const cvPublications: PublicationItem[] = [
+export const cvBlogs: BlogItem[] = [
+  {
+    id: 'chi-2026-journey-barcelona',
+    title: 'CHI 2026 Journey: Presenting, Exploring, and Connecting at CHI ’26 in Barcelona 🇪🇸',
+    detail: 'Reflections, interactive demonstrations, and global research connections at ACM CHI 2026.',
+    summary:
+      'Reflections and experiences presenting research, demonstrating interactive multisensory technologies, and connecting with the international HCI community at ACM CHI 2026 in Barcelona, Spain.',
+    thumbnail: '/images/blogs/chi-2026-journey.jpg',
+    href: 'https://medium.com/@SPSMadusanka/712d8794a31b',
+    venue: 'Medium',
+    readTime: '4 min read',
+    badge: 'Conference Experience',
+    order: 1,
+  },
   {
     id: 'chopper-stabilized-amplifier-pcb',
     title: 'Designing a Chopper-Stabilized Instrumentation Amplifier PCB',
@@ -382,10 +416,13 @@ export const cvPublications: PublicationItem[] = [
     thumbnail: '/blog-thumb-1.png',
     href: 'https://medium.com/@SPSMadusanka/designing-a-chopper-stabilized-instrumentation-amplifier-pcb-e282cb8994ae',
     venue: 'Medium',
-    readTime: '3 min read',
+    readTime: '7 min read',
     badge: 'Technical Blog',
-    order: 1,
+    order: 2,
   },
+]
+
+export const cvPublications: PublicationItem[] = [
   {
     id: 'inbite-chi-2026',
     title: 'InBite: Towards Designing Real-time Configurable Auditory Dining Experience for Each Bite',
@@ -393,10 +430,11 @@ export const cvPublications: PublicationItem[] = [
       'Wang, H., Wu, Y., Madusanka, S. P. S., Fang, Z., Zheng, Y., Luo, H., Deng, J., Elvitigala, D. S., & Florian Mueller. ACM, 2026. DOI: 10.1145/3772363.3799269',
     summary:
       'ACM CHI 2026 Conference in Barcelona , Spain on Human Factors in Computing Systems Demo & Poster Paper Presentations.',
+    thumbnail: '/images/publications/InBite.jpeg',
     href: 'https://doi.org/10.1145/3772363.3799269',
     venue: 'ACM CHI 2026',
     badge: 'Conference Paper',
-    order: 2,
+    order: 1,
   },
   {
     id: 'wizard-of-taste-chi-2026',
@@ -406,10 +444,11 @@ export const cvPublications: PublicationItem[] = [
       'Fang, Z., Wang, H., Warushavithana, N. D., Madusanka, S. P. S., et al. CHI EA \'26, ACM, 2026. DOI: 10.1145/3772363.3799379',
     summary:
       'Interactive demonstration paper presenting multisensory eating with electrical taste and bone-conduction auditory seasoning. Winner of Popular Choice Honorable Mention at ACM CHI 2026.',
+    thumbnail: '/images/publications/wizard.jpeg',
     href: 'https://doi.org/10.1145/3772363.3799379',
     venue: 'CHI EA \'26',
     badge: 'Honorable Mention',
-    order: 3,
+    order: 2,
   },
 ]
 
@@ -423,6 +462,7 @@ export const cvRecognitions: RecognitionItem[] = [
     description:
       'Our paper won one of the popular choice honorable mention awards for interactive demo “The Wizard Of Taste ” in CHI’26 Barcelona.',
     badge: 'CHI’26 Barcelona Award',
+    image: '/images/achievements/CHI.png',
     link: 'https://www.linkedin.com/posts/don-samitha-elvitigala-b1870836_chi2026-ugcPost-7451253761005477888-6FSm/',
   },
 ]
@@ -446,7 +486,7 @@ export const cvCompetitions: CompetitionItem[] = [
     organizer: 'Organized by SLT Mobitel ,Institution of Engineers Sri Lanka (IESL)',
     year: '2024',
     award: '1st Runner Up',
-    image: '/images/achievements/robogames.jpg',
+    image: '/images/achievements/robogames2.png',
     link: 'https://www.linkedin.com/posts/sahan-madusanka-64347223a_robotics-pathplanning-dfs-ugcPost-7317760589399736320-o942/',
   },
   {

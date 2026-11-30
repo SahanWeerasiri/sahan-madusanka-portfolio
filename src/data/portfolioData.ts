@@ -46,7 +46,7 @@ export const categories = ['All', ...projectCategories] as const
 export const navItems = [
   { label: 'Home', href: '#home' },
   { label: 'Projects', href: '#projects' },
-  { label: 'Publications & Blogs', href: '#publications' },
+  { label: 'Publications', href: '#publications' },
   { label: 'Experience', href: '#experience' },
   { label: 'Achievements', href: '#achievements' },
   { label: 'Education & Skills', href: '#education' },
