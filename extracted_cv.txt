@@ -1,0 +1,302 @@
+SAHAN MADUSANKA
+Colombo , SriLanka |
+
++94 74 259 5146 |
+
+PROFILE
+
+SKILLS
+
+Electronic Engineer specializing in Biomedical
+Engineering and Embedded Systems, with
+hands on experience in Analog/Digital
+electronics, High-Speed/ Mixed Signal PCB
+design,
+Firmware
+Development,
+and
+Wearable Medical Devices, and HumanComputer Interaction (HCI) backed by
+practical knowledge in IC and VLSI design.
+
+Developer Tools
+
+EDUCATION
+Biomedical Engineering (Department Of
+Electronic and telecommunication Engineering )University Of Moratuwa - Sri Lanka
+B.Sc. (Hons) | 2023 - Present
+Undergraduate (Final Semester ) CGPA : 3.70
+Awarded colors in recognition of excellence in
+individual swimming performance.
+IEEE Engineering in Medicine and Biology Society
+(EMBS)
+
+University
+
+Of
+
+Moratuwa
+
+Branch
+
+-
+
+Assistant Web Master Year 24/25
+
+Portfolio
+
+Hardware Platforms
+STM32
+FPGA ( Xilinx)
+nRF
+Esp32/ Arduino
+
+Altium PCB Designer
+VS Code
+STM32CubeIDE
+SolidWorks ( Basics )
+Proteus/ LT Spice
+Ansys
+
+Programming & HDLs
+
+Other
+
+Python
+C/C++
+HDL ( System Verilog)
+MATLAB
+
+Linux ( Basics )
+NumPy
+Latex / Overleaf
+
+PROJECTS
+2025
+
+Smart Holter Monitor : PCB Design & Firmware
+
+5 Lead ECG |STM32U5|BlueNRG-M2SP|Anomaly Detection | FreeRTOS | IOT
+A holter system using the TI’s medical grade ADS1293 AFE to record and
+securely send ECG data to the cloud.
+4-layer mixed signal PCB with a ground layer, accurate trace widths, via
+
+Sri Sumangala College
+Panadura , Sri Lanka | 2008 - 2021
+
+stitching and medical grade components for reliable signal quality.
+
+G.C.E Advanced Level Examination 2021 (Physical
+Science: Combined Mathematics, Physics ,
+Chemistry) 3A’s
+Z-Score : 2.4156 | District
+Rank:11 / Island Rank : 243 out of 31000
+candidates.
+Best academic Performer in 2020 & 2021 in
+Science Section
+
+EXPERIENCE
+
+Madusanka20
+
+Sahan Madusanka |
+
+smadusankaeng2002@gmail.com |
+
+2026
+
+Onsite Reserch Assistant in Exertion Games Lab
+, Monash University , Clayton , VIC . Australia.
+ACM CHI 2026 Conference in Barcelona , Spain
+on Human Factors in Computing Systems Demo & Poster Paper Presentations.
+
+INTEREST AREA
+PCB Designing and Debugging ( High-
+
+Automatic reports and a mobile/web app for real time ECG review and
+patient history. LSTM based machine learning model to detect cardiac
+anomalies.
+
+Zynq-7000 High-Speed PCB with Gigabit Ethernet
+
+Ongoing
+
+High-Speed PCB Design | DDR3 Memory Interface | Signal Integrity
+Designing a multilayer PCB schematic and layout for a Xilinx Zynq-7000
+SoC (XC7Z007S) integrating DDR3 memory and Gigabit Ethernet.
+Working on component integration and high-speed interface involving
+DDR3, RTL8211F Ethernet PHY, and RJ45 magnetics.
+Focusing on PCB stack-up planning, power distribution, decoupling,
+grounding, and signal-integrity considerations for high-speed digital
+interfaces.
+
+Chopper-Stabilized Instrumentation Amplifier
+
+2026
+
+Analog Circuit Design | Mixed-Signal PCB Design | Noise Reduction
+
+Speed / RF / Mixed Signal )
+
+Designed a 4-layer mixed-signal PCB for a chopper-based instrumentation
+
+Cuircuit Designing
+
+amplifier using TMUX1111 switches and TLV9064 operational amplifiers.
+
+Medical instrumentation , Warables
+
+ESP32-WROOM-32 GPIO clock generation, with dedicated ground planes,
+
+Human Computer Interaction (HCI)
+
+via stitching , analog digital separation in placement, & local decoupling for
+
+IC Designing (ASIC) / FPGA
+
+improved signal integrity.
+
+Robotics
+
+Focused on minimizing switching noise, clock feedthrough, and parasitic
+
+BioSignal processing / Medical Imaging
+
+coupling in sensitive analog signal paths.
+
+PUBLICATIONS
+Wang, H., Wu, Y., Madusanka, S. P. S., Fang, Z., Zheng, Y.,
+Luo, H., Deng, J., Elvitigala, D. S., & Florian Mueller. InBite:
+Towards Designing Real-time Configurable Auditory Dining
+Experience for Each Bite. ACM, 2026. DOI:
+10.1145/3772363.3799269
+Fang, Z., Wang, H., Warushavithana, N. D., Madusanka, S.
+P. S., et al. The Wizard of Taste: Demonstrating
+Multisensory Eating with Electrical Taste and Boneconduction Auditory Seasoning. CHI EA '26, ACM, 2026.
+DOI: 10.1145/3772363.3799379
+
+KEY COURSEWORKS
+UNDERGRADUATE
+
+Embedded System EN4440
+Medical Electronics & Instrumentation BM4111
+Data Structures and Algorithm CS2023
+Intro. telecommunication & Network EN1054
+Numerical Methods MA3024
+Calculus MA2024 / Linear Algebra MA2034
+Signals & Systems EN2063
+Analog Circuit Design EN2091
+Electronic Control System EN2143
+Bio Signal Processing BM4152
+Anotomy & Physiology For Engineers BM1212
+
+LANGUAGES
+English (Fluent)
+Sinhala (Native)
+
+CERTIFICATION
+Introduction to Generative AI by Google
+Basics of generative models, LLMs,
+transformer architecture, ethical AI use.
+Supervised Machine Learning: Regression and
+Classification
+Regression/classification, gradient descent,
+model evaluation
+Foundation of Healthcare Systems Engineering
+FDA approvals, workflow modeling, quality
+improvement, health informatics basics.
+
+REFERENCES
+Dr. Don Samitha Elvitigala
+Assistant Professor
+Department of Human Centred
+Computing , Monash university ,
+Clayton, VIC .
+Email : Don.Elvitigala@monash.edu
+Dr. Rukshani Liyanaarachchi
+B.Sc. Eng. Hons. (Moratuwa), M.Eng
+(UTokyo), Ph.D (UTokyo)
+Senior Lecturer
+Department of Electronic and
+Telecommunication Engineering
+Faculty of Engineering
+University of Moratuwa , SriLanka.
+Email: rukshanil@uom.lk
+
+EMG and IMU-Informed Closed-Loop Biofeedback for Exercise
+Quality Improvement ( Final Year Project )
+2026–2027
+Wearable | HCI |STM32H7 | 6 Layer Mixed Signal PCB | ADS1299 | Haptic Mortors
+Developing a wearable biofeedback system integrating EMG and IMU sensors to
+assess exercise quality during push ups and squats.
+Embedded hardware around the STM32H745 , ADS1299 biopotential IC, and BLEbased communication for sensor data acquisition and feedback.
+ML models for exercise quality classification, with vibrotactile feedback using
+DRV2605L haptic drivers and linear resonant actuators (LRAs).
+
+FPGA Hardware Acceleration for Real-Time Signal Processing and
+2026–2027
+Edge AI
+FPGA | Signal Processing |Vivado | Hardware Acceleration
+Building a Zynq-based sensor processing and Edge AI platform using the Digilent
+Zybo board.
+Real-time signal processing in FPGA hardware and integrate it with the ARM
+processor using AXI and DMA. FPGA-based AI acceleration.
+
+Analog ECG Monitor
+
+2024
+
+Circuit Design | Higher order filter design | Biosignal Processing | FFT
+Fully analog circuit for process ECG obtained by wet electrodes.
+Implemented using TL072CP Opamp for high CMRR. A right leg drive circuit
+further reduces common-mode noise .
+Filtering : high-pass (0.15 Hz),low-pass(164 Hz Bessel), and notch filters .
+
+Industrial Autonomous Mobile Robot
+
+2025
+
+Lidar | Slam | Nvidia Jetson Nano | IMU |Molding Design (Solidworks)
+An autonomous mobile robot (AMR) integrating Lidar sensors, IMU, and closed
+loop stepper motors, utilizing SLAM algorithm for real-time navigation and
+obstacle avoidance.
+Engineered hardware control via an MCU and Nvidia Jetson Nano, and designed
+custom mechanical components using SolidWorks
+
+Autonomous Maze solving Robot
+
+2024
+
+ESP-Now | TOF Sensor | PID | N20 Motors | IMU | Flood Fill Algorithm
+Robot using an ESP32, TOF sensors, N20 motors, and motor drivers.
+Components were soldered onto stacked dot boards for a compact look.
+Gained skills in programming, motor control, sensor integration, and motion
+planning.
+
+More projects available on GitHub.
+
+AWARDS AND HONOURS
+The popular choice honorable mention award -CHI’26
+Our paper won one of the popular choice honorable mention awards for
+interactive demo “The Wizard Of Taste ” in CHI’26 Barcelona.
+
+Champions : Sri Lanka IOT Challenge (SLIOT)2025
+Sri lanka’s Biggest IOT innovation Competition | Smart IOT base Holter Monitor
+Organised By SLT Mobitel , Institution of Engineers Sri Lanka (IESL)
+
+1st Runner Up :IESL Robogames SriLanka 2024
+Organized by SLT Mobitel ,Institution of Engineers Sri Lanka (IESL)
+
+1st Runner Up : SLITT Robofest 2024
+National level Robotic Competition | Micromouse robot
+Organised By Sri Lanka Institute of Information Technology
+
+1st Runner Up : IEEE MicroMaze Competition 2024
+Organized By IIT Campus - SriLanka
+
+Inter University Swimming Champioship 2024/2025/2026- Champions
+Sri Lanka Universities Sports Association
+
+Awarded colors (2024 / 2025): Individual swimming performance.
+University Of Moratuwa - Sri Lanka
+
+

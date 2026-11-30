@@ -4,7 +4,17 @@ import { projectCategories, type ProjectCategory, type Project } from './portfol
 
 export type ImageAsset = string
 export type ProjectRecord = Project & { description?: string; images?: ImageAsset[]; order?: number }
-export type Publication = { id: string; title: string; detail: string; href?: string }
+export type Publication = {
+  id: string
+  title: string
+  detail: string
+  href?: string
+  thumbnail?: string
+  summary?: string
+  venue?: string
+  readTime?: string
+  order?: number
+}
 export type Experience = { id: string; period: string; title: string; detail: string; place: string; images?: ImageAsset[] }
 export type UniversitySection = { id: string; sectionTitle: string; text: string; images?: ImageAsset[] }
 export type PortfolioFirestoreData = { projects: ProjectRecord[]; publications: Publication[]; experience: Experience[]; universityLife: UniversitySection[]; cvUrl?: string }
@@ -42,6 +52,26 @@ export async function fetchPortfolioData(): Promise<PortfolioFirestoreData> {
         categories: storedCategories.length ? storedCategories : projectCategoryAssignments[project.id] ?? [],
       }
     }).sort((left, right) => (left.order ?? Number.MAX_SAFE_INTEGER) - (right.order ?? Number.MAX_SAFE_INTEGER))
+
+    const seedPubMap = new Map(cvPortfolioSeed.publications.map((p) => [p.id, p]))
+    const existingPubIds = new Set(data.publications.map((p) => p.id))
+    for (const pub of cvPortfolioSeed.publications) {
+      if (!existingPubIds.has(pub.id)) {
+        data.publications.push(pub)
+      }
+    }
+    data.publications = data.publications.map((pub) => {
+      const seedPub = seedPubMap.get(pub.id)
+      return {
+        ...seedPub,
+        ...pub,
+        thumbnail: pub.thumbnail || seedPub?.thumbnail,
+        summary: pub.summary || seedPub?.summary,
+        venue: pub.venue || seedPub?.venue,
+        readTime: pub.readTime || seedPub?.readTime,
+        order: pub.order ?? seedPub?.order,
+      }
+    }).sort((a, b) => (a.order ?? 99) - (b.order ?? 99))
 
     if (data.projects && data.projects.length > 0) {
       return { ...data, cvUrl: typeof cv === 'string' ? cv : undefined }
@@ -155,8 +185,33 @@ const cvPortfolioSeed = {
     { id: 'emg-imu-biofeedback', order: 7, title: 'EMG & IMU-Informed Biofeedback', categories: projectCategoryAssignments['emg-imu-biofeedback'], summary: 'Final-year wearable system to assess exercise quality and provide real-time vibrotactile feedback.', description: '2026–2027 · Wearable · HCI · STM32H7 · Six-layer mixed-signal PCB · ADS1299 · Haptic motors. Developing a closed-loop wearable biofeedback system to improve exercise quality, using EMG and IMU sensors to assess push-ups and squats. Developing embedded hardware around an STM32H745, ADS1299 biopotential IC, and BLE-based sensor-data acquisition and feedback. Machine-learning models classify exercise quality, while DRV2605L haptic drivers and linear resonant actuators provide vibrotactile feedback.', metrics: [{ label: 'Sensing', value: 'EMG + IMU' }, { label: 'Feedback', value: 'Vibrotactile' }], tags: ['STM32H745', 'ADS1299', 'BLE', 'HCI', 'DRV2605L', 'Wearables'], images: [sampleImageUrl] },
   ],
   publications: [
-    { id: 'inbite-chi-2026', title: 'InBite: Towards Designing Real-time Configurable Auditory Dining Experience for Each Bite', detail: 'Wang, H., Wu, Y., Madusanka, S. P. S., Fang, Z., Zheng, Y., Luo, H., Deng, J., Elvitigala, D. S., & Mueller, F. ACM CHI 2026. DOI: 10.1145/3772363.3799269', href: 'https://doi.org/10.1145/3772363.3799269' },
-    { id: 'wizard-of-taste-chi-2026', title: 'The Wizard of Taste: Demonstrating Multisensory Eating with Electrical Taste and Bone-conduction Auditory Seasoning', detail: 'Fang, Z., Wang, H., Warushavithana, N. D., Madusanka, S. P. S., et al. CHI EA 2026. DOI: 10.1145/3772363.3799379', href: 'https://doi.org/10.1145/3772363.3799379' },
+    {
+      id: 'chopper-stabilized-amplifier-pcb',
+      order: 1,
+      title: 'Designing a Chopper-Stabilized Instrumentation Amplifier PCB',
+      detail: 'Circuit architecture, Output waveforms and four-layer PCB implementation.',
+      summary: 'Measuring very small DC signals is challenging because electronic amplifiers introduce unwanted errors and noise like input offset voltage and temperature drift. A deep dive into chopper stabilization and 4-layer layout.',
+      thumbnail: '/blog-thumb-1.png',
+      href: 'https://medium.com/@SPSMadusanka/e282cb8994ae',
+      venue: 'Medium',
+      readTime: '3 min read',
+    },
+    {
+      id: 'inbite-chi-2026',
+      order: 2,
+      title: 'InBite: Towards Designing Real-time Configurable Auditory Dining Experience for Each Bite',
+      detail: 'Wang, H., Wu, Y., Madusanka, S. P. S., Fang, Z., Zheng, Y., Luo, H., Deng, J., Elvitigala, D. S., & Mueller, F. ACM CHI 2026. DOI: 10.1145/3772363.3799269',
+      href: 'https://doi.org/10.1145/3772363.3799269',
+      venue: 'ACM CHI 2026',
+    },
+    {
+      id: 'wizard-of-taste-chi-2026',
+      order: 3,
+      title: 'The Wizard of Taste: Demonstrating Multisensory Eating with Electrical Taste and Bone-conduction Auditory Seasoning',
+      detail: 'Fang, Z., Wang, H., Warushavithana, N. D., Madusanka, S. P. S., et al. CHI EA 2026. DOI: 10.1145/3772363.3799379',
+      href: 'https://doi.org/10.1145/3772363.3799379',
+      venue: 'CHI EA 2026',
+    },
   ],
   universityLife: [
     { id: 'uom-education', sectionTitle: 'Biomedical Engineering at University of Moratuwa', text: 'B.Sc. (Hons) in Biomedical Engineering, Department of Electronic and Telecommunication Engineering, University of Moratuwa, Sri Lanka. 2023–present; final semester, CGPA 3.70.' },

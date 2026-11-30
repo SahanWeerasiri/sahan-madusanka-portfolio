@@ -47,9 +47,10 @@ export const navItems = [
   { label: 'Home', href: '#home' },
   { label: 'Projects', href: '#projects' },
   { label: 'Publications', href: '#publications' },
-  { label: 'CV', href: '#cv' },
   { label: 'Experience', href: '#experience' },
-  { label: 'Achievements', href: '#university-life' },
+  { label: 'Achievements', href: '#achievements' },
+  { label: 'Education & Skills', href: '#education' },
+  { label: 'CV', href: '#cv' },
 ]
 
 export const meshIds = Object.keys(meshBindings)
