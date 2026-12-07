@@ -1,138 +1,105 @@
 # Sahan Madusanka — Engineering Portfolio
 
-An interactive, high-performance portfolio for **Sahan Madusanka**, Electronic Engineer specializing in **Biomedical Engineering**, **Embedded Systems**, **RF Engineering**, and **Human-Computer Interaction (HCI)**.
+Interactive engineering portfolio for **Sahan Madusanka**, Electronic & Biomedical Engineering undergraduate at the **University of Moratuwa, Sri Lanka**, and Research Assistant at **Exertion Games Lab, Monash University**.
 
-The application features a real-time, interactive WebGL 3D canvas displaying the custom-engineered **AI Biomedical Innovation Core** apparatus alongside showcase sections for research publications, real-world embedded hardware projects, career timeline, university life, and curriculum vitae.
-
----
-
-## ⚡ Tech Stack
-
-- **Framework:** [Next.js 16 (App Router)](https://nextjs.org/) with Turbopack
-- **UI Runtime:** [React 19](https://react.dev/) & [TypeScript 5](https://www.typescriptlang.org/)
-- **3D & WebGL Engine:** [Three.js](https://threejs.org/), [@react-three/fiber](https://r3f.docs.pmnd.rs/), [@react-three/drei](https://github.com/pmndrs/drei), and [@liveroom-tech/react-immersive](https://liveroom.tech/)
-- **Styling & Design System:** [Tailwind CSS v4](https://tailwindcss.com/) + Custom CSS engineering tokens & thematic color palettes
-- **Data Layer:** [Firebase Firestore](https://firebase.google.com/docs/firestore) with resilient offline static seed fallback
-- **Icons & UI Utilities:** [Lucide React](https://lucide.dev/), `clsx`, `tailwind-merge`
-- **3D Geometry Pipeline:** Python (`trimesh`, `numpy`, `scipy`) exporting PBR glTF/GLB models
+Built as a fast, static Next.js application powered directly by curated TypeScript data ([`src/data/cvData.ts`](src/data/cvData.ts)) and local media assets (`public/images/`)—with zero runtime database dependency.
 
 ---
 
-## 🚀 Quick Start
+## Sections & Features
+
+- **Home (`#home`)**: Hero overview with quick links to Projects, Let's talk, and Google Scholar, an above-the-fold *Latest Writing* callout, and **Featured Blogs** cards linking to Medium articles.
+- **Projects (`#projects`)**: Filterable portfolio across hardware, firmware, robotics, and HCI (`PCB Designing`, `Circuit Designing`, `Medical Instrumentation`, `Human Computer Interaction (HCI)`, `FPGA`, `Wearables`, `Robotics`, `BioSignal Processing`), with detailed modals showing specs, engineering highlights, image galleries, and repository/article/DOI/video links.
+- **Publications (`#publications`)**: Peer-reviewed research papers (*InBite* at ACM CHI 2026; *The Wizard of Taste* at CHI EA '26 — Popular Choice Honorable Mention) and submitted manuscripts (*Forkestra*, Under Review at IJHCS 2026).
+- **Experience (`#experience`)**: Academic progression and onsite research work at Exertion Games Lab, Monash University, paired with hardware prototyping photos.
+- **Achievements (`#achievements`)**: Global research recognitions, national IoT & robotics competitions (SLIOT 2025 Champions, IESL Robogames, SLIIT Robofest, IEEE MicroMaze) with announcement & GitHub links, Inter-University Swimming Championships & University Colors, IEEE EMBS leadership, and certifications.
+- **Education & Skills (`#education`)**: University & A/L academic records, categorized skills with custom SVG logos (`src/components/TechIcon.tsx`), coursework, languages, and academic references.
+- **CV (`#cv`)**: Direct PDF view and download for `public/CV_Sahan_Madusanka.pdf`.
+- **Let's talk (`#contact`)**: Copy-to-clipboard email box, pre-filled `mailto:` composer, downloadable CV, and channel cards for LinkedIn, GitHub, Google Scholar, and Medium.
+
+---
+
+## Tech Stack
+
+- **Framework:** [Next.js 16](https://nextjs.org/) (App Router, Turbopack, static prerendering)
+- **UI & Language:** React 19, TypeScript 5
+- **Typography:** Self-hosted via `next/font/google` — **Space Grotesk** (display), **Inter** (body), **JetBrains Mono** (technical labels & badges)
+- **Styling:** Tailwind CSS v4 + custom CSS design tokens, Light/Dark mode (`data-mode`), and color themes (`data-theme`) in `app/globals.css`
+- **Icons:** [Lucide React](https://lucide.dev/) + custom SVG hardware/brand icons (`src/components/TechIcon.tsx`)
+- **Analytics:** `@vercel/analytics` (production)
+
+---
+
+## Quick Start
 
 ### Prerequisites
-- **Node.js:** `>= 20.0.0` (v22 recommended)
-- **Package Manager:** `npm` or `pnpm`
-- **Python (Optional, for 3D model regeneration):** `>= 3.10` with `numpy`, `trimesh`, `scipy`
+- **Node.js** `>= 20.0.0` (`npm` or `pnpm`)
 
-### 1. Installation
+### 1. Install Dependencies
 ```bash
-cd engineering-portfolio
 npm install
 ```
 
-### 2. Environment Variables
-Create a local `.env.local` file from `.env.example` if connecting to your Firebase backend:
-```bash
-cp .env.example .env.local
-```
-*(If Firebase variables are omitted, the application automatically loads the built-in offline seed data seamlessly).*
-
-### 3. Run Development Server
+### 2. Run Development Server
 ```bash
 npm run dev
 ```
-Open [http://localhost:3000](http://localhost:3000) in your browser to view the application.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-### 4. Production Build
+*(Note: `next.config.mjs` includes `allowedDevOrigins: ['192.168.1.4']` for local LAN device testing.)*
+
+### 3. Typecheck & Production Build
 ```bash
+npx tsc --noEmit
 npm run build
 npm run start
 ```
 
 ---
 
-## 📁 Repository Structure
+## Repository Structure
 
 ```text
 engineering-portfolio/
 ├── app/
-│   ├── globals.css              # Custom CSS design system tokens, themes, & HUD styles
-│   ├── layout.tsx               # Root layout with metadata, viewports, & fonts
-│   └── page.tsx                 # Main single-page interactive portfolio controller
-├── components/
-│   └── immersive-viewer.tsx     # Three.js 3D model viewer with orientation & material controls
-├── docs/
-│   ├── architecture.md          # Full system architecture, 3D pipeline, & data flow
-│   └── adr/                     # Architecture Decision Records (ADRs)
-│       ├── 0001-procedural-3d-model-pipeline.md
-│       └── 0002-hybrid-firestore-data-layer.md
-├── model-creation/              # Procedural Python 3D geometry pipeline
-│   ├── generate_biomed_core.py  # Primary generator: AI Biomedical Innovation Core GLB
-│   ├── generate_dna_helix.py    # Foundational generator: DNA Double Helix GLB
-│   ├── requirements.txt         # Python dependencies (numpy, trimesh, scipy)
-│   └── README.md                # Mathematical concepts & generation documentation
+│   ├── globals.css              # Design tokens, light/dark themes, typography & responsive layouts
+│   ├── layout.tsx               # Root layout, metadata, Google Fonts, default theme attributes
+│   └── page.tsx                 # Main portfolio UI, tab navigation, filters, modals & contact composer
 ├── public/
-│   ├── models/                  # Binary GLB 3D assets (sahan_madusanka_biomed2.glb, etc.)
-│   └── icons & images           # Favicons, project previews, & logos
+│   ├── CV_Sahan_Madusanka.pdf   # Downloadable CV PDF
+│   ├── blog-thumb-1.png         # Chopper-stabilized amplifier blog thumbnail
+│   ├── hero-image.jpeg          # Hero portrait photo
+│   ├── logo.svg / logo.png      # Header wordmark & brand assets
+│   └── images/
+│       ├── achievements/        # Award, competition & swimming photos
+│       ├── blogs/               # Blog thumbnails
+│       ├── experience/          # Monash University lab photos
+│       ├── projects/            # Project photos, PCBs, schematics & waveforms
+│       └── publications/        # Conference presentation thumbnails
 ├── src/
-│   ├── data/
-│   │   ├── firestoreData.ts     # Firebase Firestore queries & client-side seeding
-│   │   └── portfolioData.ts     # Static profile, fallback projects, & 3D configurations
-│   └── lib/
-│       └── firebase.ts          # Firebase SDK client initialization
-├── .agents/                     # AI pairing rules & engineering standards
-├── AGENTS.md                    # Universal AI agent guidelines
-├── CLAUDE.md                    # Quick command cheatsheet for AI assistants
-└── package.json                 # Project dependencies & scripts
+│   ├── components/
+│   │   └── TechIcon.tsx         # Vector SVG icons for hardware platforms, EDA tools & social channels
+│   └── data/
+│       ├── cvData.ts            # Primary portfolio dataset (profile, projects, blogs, publications, awards, skills)
+│       └── portfolioData.ts     # Navigation tabs and project filter categories
+├── next.config.mjs              # Next.js configuration (allowedDevOrigins, unoptimized images)
+├── package.json                 # Dependencies and npm scripts
+├── tsconfig.json                # TypeScript configuration
+├── AGENTS.md                    # Engineering & agent coding guidelines
+└── CLAUDE.md                    # Project command quick reference
 ```
 
 ---
 
-## 🧬 3D Procedural Model Pipeline
+## Updating Content & Themes
 
-The interactive 3D model on the hero section is procedurally generated using Python scripts located directly in `model-creation/`:
-
-- **Primary Generator:** `model-creation/generate_biomed_core.py`
-- **Output Asset:** `public/models/sahan_madusanka_biomed2.glb`
-- **Convenience Command:** `npm run generate:model`
-
-### Anatomical & Cybernetic Features
-1. **Machined Cyber Pedestal Base:** Heavy chrome foot rim, dark titanium housing, glowing front arc-reactor core, radiating PCB traces, and flanking hydraulic support columns.
-2. **Central Spine & Perimeter Cage:** Vertical chrome spine with 4 outer cylindrical stabilization pillars.
-3. **Dual Stabilizer Gimbal Rings:** Mid (Z=3.30) and Upper (Z=6.25) gimbal rings with multi-directional optical sensor pods.
-4. **Bioluminescent DNA Double Helix:** Dual intertwining cyan and magenta helices with base-pair rungs and molecular node beads.
-5. **Central Anatomical Cyber-Heart:** Centered ventricles and atria with aortic arch (magenta), pulmonary trunk (cyan), superior vena cava, and coronary micro-vessels.
-6. **Lateral Vascular Trees:** Fractal arterial branches extending horizontally into chrome and colored ball-and-stick molecular clusters.
-7. **Front AI Neural Microchip:** Anterior-mounted microchip with beveled chrome chassis, glowing holographic starburst core, and vertical cyber bus ribbons.
-8. **Floating Crown Halo:** Concentric floating cyan holographic halo with peripheral digital glyph beads.
-
-### Regenerating the 3D Model
-To modify and rebuild the 3D asset:
-```bash
-# Option A: Via npm script
-npm run generate:model
-
-# Option B: Directly via Python
-pip install -r model-creation/requirements.txt
-python model-creation/generate_biomed_core.py
-```
-*The script automatically synchronizes the new GLB directly to `public/models/sahan_madusanka_biomed2.glb`.*
+- **Portfolio Data:** Edit [`src/data/cvData.ts`](src/data/cvData.ts) to update projects, blogs, publications, experience, achievements, skills, coursework, or references.
+- **Navigation & Categories:** Edit [`src/data/portfolioData.ts`](src/data/portfolioData.ts) to adjust tabs or project filter categories.
+- **Theme & Colors:** Default color theme (`cyan`, `blue`, `green`, `terracotta`) and light/dark mode (`light`, `dark`) are configured on `<html>` in [`app/layout.tsx`](app/layout.tsx) with palettes defined in [`app/globals.css`](app/globals.css).
 
 ---
 
-## 🎨 Theme & Styling System
+## Security & Code Quality
 
-The portfolio includes an engineering HUD aesthetic with multiple themes configured in `app/globals.css`:
-
-- **Active Themes:** `terracotta` (default earthy engineering tone), `blue` (cyber-physical instrumentation)
-- **HUD Elements:** Grid perspective planes (`.immersive-grid`), technical borders (`var(--line)`), chip silkscreen fonts, and interactive model orbits.
-- **Orientation & Camera Controls:** Adjustable model rotation, exposure, and lighting parameters configured in `components/immersive-viewer.tsx`.
-
----
-
-## 🔒 Security & Code Standards
-
-- **Pre-commit Hooks:** Gitleaks scans via `.githooks/pre-commit` to prevent secret leaks.
-- **Input Sanitization:** Rich text rendering sanitized with HTML entity filtering.
-- **Immutability:** Functional state updates and defensive data transformation.
+- **Secret Scanning:** Pre-commit Gitleaks configuration in `.gitleaks.toml` and `.githooks/pre-commit`.
+- **Static & Safe Rendering:** All portfolio content renders statically from typed TypeScript modules with no hardcoded credentials or external database calls at runtime.
