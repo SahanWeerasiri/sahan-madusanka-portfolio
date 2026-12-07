@@ -7,7 +7,9 @@ import {
   Award,
   BookOpen,
   Calendar,
+  Check,
   Code2,
+  Copy,
   Download,
   ExternalLink,
   GraduationCap,
@@ -16,6 +18,7 @@ import {
   Menu,
   Moon,
   Phone,
+  Send,
   Sun,
   Trophy,
   X,
@@ -46,7 +49,25 @@ export default function Page() {
   const [activeTab, setActiveTab] = useState('home')
   const [themeMode, setThemeMode] = useState<'light' | 'dark'>('light')
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null)
-  const [expandedExperience, setExpandedExperience] = useState<string | null>(cvExperience[0]?.id || null)
+  const [copiedEmail, setCopiedEmail] = useState(false)
+  const [contactNote, setContactNote] = useState('')
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(cvProfile.email)
+      setCopiedEmail(true)
+      setTimeout(() => setCopiedEmail(false), 2000)
+    } catch {
+      // Clipboard API fallback ignored cleanly
+    }
+  }
+
+  const defaultEmailSubject = 'General Inquiry'
+  const mailtoHref = `mailto:${cvProfile.email}?subject=${encodeURIComponent(
+    defaultEmailSubject
+  )}&body=${encodeURIComponent(
+    contactNote.trim() || 'Hi Sahan,\n\nI would like to connect with you.'
+  )}`
 
   const visibleProjects =
     filter === 'All'
@@ -137,6 +158,14 @@ export default function Page() {
                 <button className="text-link" onClick={() => selectTab('contact')}>
                   Let&apos;s talk <ArrowUpRight size={16} />
                 </button>
+                <a
+                  className="text-link"
+                  href={cvProfile.googleScholar}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  <GraduationCap size={14} /> Google Scholar <ArrowUpRight size={16} />
+                </a>
               </div>
 
               {/* Latest Technical Writing Callout directly visible in first look */}
@@ -174,7 +203,8 @@ export default function Page() {
                     <div className="hero-article-body">
                       <span className="hero-article-title">{cvBlogs[0].title}</span>
                       <span className="hero-article-meta">
-                        {cvBlogs[0].venue} · {cvBlogs[0].readTime} <ArrowUpRight size={12} />
+                        {cvBlogs[0].venue}
+                        {cvBlogs[0].readTime ? ` · ${cvBlogs[0].readTime}` : ''} <ArrowUpRight size={12} />
                       </span>
                     </div>
                   </a>
@@ -286,7 +316,7 @@ export default function Page() {
                 }}
               >
                 <div className="project-top">
-                  <span className="project-index">0{index + 1}</span>
+                  <span className="project-index">{String(index + 1).padStart(2, '0')}</span>
                   <span className="project-category">{projectCategoryText(project)}</span>
                 </div>
                 {project.images && project.images[0] && (
@@ -328,6 +358,18 @@ export default function Page() {
                           Article <ExternalLink size={12} />
                         </a>
                       )}
+                      {project.paperUrl && (
+                        <a
+                          href={project.paperUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          onClick={(event) => event.stopPropagation()}
+                          style={{ display: 'inline-flex', alignItems: 'center', gap: '3px' }}
+                          title="View Paper via DOI"
+                        >
+                          Paper <ExternalLink size={12} />
+                        </a>
+                      )}
                       {project.videoUrl && (
                         <a
                           href={project.videoUrl}
@@ -352,7 +394,7 @@ export default function Page() {
                           Slides <ExternalLink size={12} />
                         </a>
                       )}
-                      {!project.githubUrl && !project.articleUrl && !project.videoUrl && !project.canvaUrl && (
+                      {!project.githubUrl && !project.articleUrl && !project.paperUrl && !project.videoUrl && !project.canvaUrl && (
                         <ArrowUpRight size={14} />
                       )}
                     </div>
@@ -403,11 +445,11 @@ export default function Page() {
                         item.title
                       )}
                     </h3>
-                    <p className="blog-detail" style={{ fontFamily: 'monospace', fontSize: '0.85rem', color: 'var(--signal)' }}>
+                    <p className="blog-detail" style={{ fontFamily: 'var(--font-mono)', fontSize: '0.85rem', color: 'var(--signal)' }}>
                       {item.detail}
                     </p>
                     {item.summary && <p className="blog-summary">{item.summary}</p>}
-                    {item.href && (
+                    {item.href ? (
                       <div className="blog-footer">
                         <a
                           className="blog-cta"
@@ -417,6 +459,12 @@ export default function Page() {
                         >
                           View Paper via DOI <ArrowUpRight size={14} />
                         </a>
+                      </div>
+                    ) : (
+                      <div className="blog-footer">
+                        <span className="blog-cta" style={{ opacity: 0.72, cursor: 'default' }}>
+                          Submitted · Under Review
+                        </span>
                       </div>
                     )}
                   </div>
@@ -429,46 +477,49 @@ export default function Page() {
         {/* ==================== EXPERIENCE ==================== */}
         <section className="portfolio-space section-pad tab-panel" id="experience" hidden={activeTab !== 'experience'}>
           <div className="section-heading">
+            <span className="eyebrow">Academic &amp; Research</span>
             <h2>Experience</h2>
           </div>
-          <div className="space-list experience-list">
-            {cvExperience.map((item) => {
-              const isExpanded = expandedExperience === item.id
-              return (
-                <article
-                  className={isExpanded ? 'experience-item expanded' : 'experience-item'}
-                  key={item.id}
-                  role="button"
-                  tabIndex={0}
-                  aria-expanded={isExpanded}
-                  onClick={() => setExpandedExperience(isExpanded ? null : item.id)}
-                  onKeyDown={(event) => {
-                    if (event.key === 'Enter' || event.key === ' ') {
-                      event.preventDefault()
-                      setExpandedExperience(isExpanded ? null : item.id)
-                    }
-                  }}
-                >
-                  <span>{item.period}</span>
-                  <div className="experience-content">
-                    <h3>{item.title}</h3>
-                    <h4>{item.place}</h4>
-                    <p>{item.detail}</p>
-                    {item.images?.length > 0 && (
-                      <div className="experience-images">
-                        {item.images.map((image, imageIndex) => (
-                          <img
-                            src={image}
-                            alt={`${item.title} ${imageIndex + 1}`}
-                            key={`${item.id}-image-${imageIndex}`}
-                          />
-                        ))}
-                      </div>
-                    )}
+          <div className="exp-grid">
+            {cvExperience.map((item, index) => (
+              <article
+                className={`exp-card ${item.images?.length > 0 ? 'has-media' : ''}`}
+                key={item.id}
+              >
+                <div className="achieve-card-top">
+                  <span className="achieve-badge">{item.period}</span>
+                  <span className="achieve-year">0{index + 1}</span>
+                </div>
+                <h3 className="exp-title">{item.title}</h3>
+                <p className="exp-place">
+                  <MapPin size={14} /> <span>{item.place}</span>
+                </p>
+                <p className="exp-desc">{item.detail}</p>
+                {item.images?.length > 0 && (
+                  <div className="exp-gallery">
+                    {item.images.map((image, imageIndex) => (
+                      <a
+                        href={image}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="exp-img-wrap"
+                        key={`${item.id}-image-${imageIndex}`}
+                        title="View full image"
+                      >
+                        <img
+                          src={image}
+                          alt={`${item.title} ${imageIndex + 1}`}
+                          className="exp-img"
+                        />
+                        <span className="gallery-overlay-badge">
+                          <ExternalLink size={12} />
+                        </span>
+                      </a>
+                    ))}
                   </div>
-                </article>
-              )
-            })}
+                )}
+              </article>
+            ))}
           </div>
         </section>
 
@@ -596,17 +647,41 @@ export default function Page() {
                         )}
                       </div>
                     )}
-                    {comp.link && (
-                      <div style={{ marginTop: 'auto', paddingTop: '0.75rem' }}>
-                        <a
-                          href={comp.link}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="blog-cta"
-                          style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', fontSize: '0.8rem' }}
-                        >
-                          View Announcement <ArrowUpRight size={12} />
-                        </a>
+                    {(comp.link || comp.githubUrl) && (
+                      <div
+                        style={{
+                          marginTop: 'auto',
+                          paddingTop: '0.75rem',
+                          display: 'flex',
+                          justifyContent: 'space-between',
+                          alignItems: 'center',
+                          gap: '0.75rem',
+                          flexWrap: 'wrap',
+                        }}
+                      >
+                        {comp.link && (
+                          <a
+                            href={comp.link}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="blog-cta"
+                            style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', fontSize: '0.8rem' }}
+                          >
+                            View Announcement <ArrowUpRight size={12} />
+                          </a>
+                        )}
+                        {comp.githubUrl && (
+                          <a
+                            href={comp.githubUrl}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="blog-cta"
+                            style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', fontSize: '0.8rem' }}
+                            title="GitHub Repository"
+                          >
+                            <Code2 size={12} /> Code <ExternalLink size={11} />
+                          </a>
+                        )}
                       </div>
                     )}
                   </article>
@@ -632,6 +707,25 @@ export default function Page() {
                     <h4>{athletic.title}</h4>
                     <p className="achieve-organizer">{athletic.organization}</p>
                     <p className="achieve-desc">{athletic.description}</p>
+                    {athletic.image && (
+                      <div style={{ marginTop: 'auto', paddingTop: '0.85rem' }}>
+                        <div className="achieve-img-wrap achieve-img-contain" style={{ marginTop: 0 }}>
+                          <a
+                            href={athletic.image}
+                            target="_blank"
+                            rel="noreferrer"
+                            style={{ display: 'block', height: '100%' }}
+                            title="View full image"
+                          >
+                            <img
+                              src={athletic.image}
+                              alt={athletic.title}
+                              className="achieve-img"
+                            />
+                          </a>
+                        </div>
+                      </div>
+                    )}
                   </article>
                 ))}
               </div>
@@ -879,22 +973,159 @@ export default function Page() {
 
         {/* ==================== LET'S TALK ==================== */}
         <section className="contact section-pad tab-panel" id="contact" hidden={activeTab !== 'contact'}>
-          <h2>Let&apos;s talk</h2>
-          <div className="contact-row">
-            <a className="email-link" href={`mailto:${cvProfile.email}`}>
-              {cvProfile.email}
-              <ArrowUpRight />
-            </a>
-            <div className="contact-links">
-              <a href={cvProfile.linkedin} target="_blank" rel="noreferrer">
-                <Code2 size={18} /> LinkedIn
-              </a>
-              <a href={cvProfile.github} target="_blank" rel="noreferrer">
-                <Code2 size={18} /> GitHub
-              </a>
-              <a href={`tel:${cvProfile.phone.replace(/\s+/g, '')}`}>
-                <Phone size={18} /> {cvProfile.phone}
-              </a>
+          <div className="contact-header">
+            <span className="contact-status-pill">
+              <span className="live-dot" />
+              Open to Collaboration &middot; {cvProfile.location}
+            </span>
+            <h2>
+              Let&apos;s <em>talk</em>.
+            </h2>
+          </div>
+
+          <div className="contact-grid">
+            {/* Left: Primary Direct Outreach & Quick Email Composer */}
+            <div className="contact-primary-card">
+              <div className="contact-email-box">
+                <div className="contact-email-meta">
+                  <span className="eyebrow">Direct Email</span>
+                  <a className="contact-email-address" href={`mailto:${cvProfile.email}`}>
+                    {cvProfile.email}
+                  </a>
+                </div>
+                <button
+                  type="button"
+                  className={`copy-email-btn ${copiedEmail ? 'copied' : ''}`}
+                  onClick={handleCopyEmail}
+                  aria-label="Copy email address"
+                >
+                  {copiedEmail ? (
+                    <>
+                      <Check size={14} /> Copied
+                    </>
+                  ) : (
+                    <>
+                      <Copy size={14} /> Copy
+                    </>
+                  )}
+                </button>
+              </div>
+
+              <div className="contact-meta-strip">
+                <a className="contact-meta-pill" href={`tel:${cvProfile.phone.replace(/\s+/g, '')}`}>
+                  <Phone size={14} />
+                  <span>{cvProfile.phone}</span>
+                </a>
+                <span className="contact-meta-pill">
+                  <MapPin size={14} />
+                  <span>{cvProfile.location}</span>
+                </span>
+              </div>
+
+              <div className="contact-composer">
+                <textarea
+                  className="contact-note-input"
+                  rows={3}
+                  value={contactNote}
+                  onChange={(e) => setContactNote(e.target.value)}
+                  placeholder="Write a brief message (opens pre-filled in your email app)..."
+                />
+                <div className="contact-actions-row">
+                  <a className="button button-solid" href={mailtoHref}>
+                    <Send size={14} /> Send Email
+                  </a>
+                  <a
+                    className="button modal-outline-btn"
+                    href={cvProfile.cvUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    download="CV_Sahan_Madusanka.pdf"
+                  >
+                    <Download size={14} /> Download CV
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            {/* Right: Profile & Research Channels */}
+            <div className="contact-channels-col">
+              <div className="contact-channels-grid">
+                <a
+                  className="contact-channel-card"
+                  href={cvProfile.linkedin}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  <div className="contact-channel-top">
+                    <span className="contact-channel-logo">
+                      <TechIcon name="linkedin" size={24} />
+                    </span>
+                    <div className="contact-channel-meta">
+                      <span className="contact-channel-badge">Network</span>
+                      <ArrowUpRight size={16} className="contact-channel-arrow" />
+                    </div>
+                  </div>
+                  <h3>LinkedIn</h3>
+                  <p className="contact-channel-handle">{cvProfile.linkedinHandle}</p>
+                </a>
+
+                <a
+                  className="contact-channel-card"
+                  href={cvProfile.github}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  <div className="contact-channel-top">
+                    <span className="contact-channel-logo">
+                      <TechIcon name="github" size={24} />
+                    </span>
+                    <div className="contact-channel-meta">
+                      <span className="contact-channel-badge">Repositories</span>
+                      <ArrowUpRight size={16} className="contact-channel-arrow" />
+                    </div>
+                  </div>
+                  <h3>GitHub</h3>
+                  <p className="contact-channel-handle">@{cvProfile.githubHandle}</p>
+                </a>
+
+                <a
+                  className="contact-channel-card"
+                  href={cvProfile.googleScholar}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  <div className="contact-channel-top">
+                    <span className="contact-channel-logo">
+                      <TechIcon name="scholar" size={24} />
+                    </span>
+                    <div className="contact-channel-meta">
+                      <span className="contact-channel-badge">Research</span>
+                      <ArrowUpRight size={16} className="contact-channel-arrow" />
+                    </div>
+                  </div>
+                  <h3>Google Scholar</h3>
+                  <p className="contact-channel-handle">Publications &amp; Citations</p>
+                </a>
+
+                <a
+                  className="contact-channel-card"
+                  href="https://medium.com/@SPSMadusanka"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  <div className="contact-channel-top">
+                    <span className="contact-channel-logo">
+                      <TechIcon name="medium" size={24} />
+                    </span>
+                    <div className="contact-channel-meta">
+                      <span className="contact-channel-badge">Articles</span>
+                      <ArrowUpRight size={16} className="contact-channel-arrow" />
+                    </div>
+                  </div>
+                  <h3>Medium</h3>
+                  <p className="contact-channel-handle">@SPSMadusanka</p>
+                </a>
+              </div>
             </div>
           </div>
         </section>
@@ -984,6 +1215,7 @@ export default function Page() {
             {/* Action Buttons */}
             {(selectedProject.githubUrl ||
               selectedProject.articleUrl ||
+              selectedProject.paperUrl ||
               selectedProject.videoUrl ||
               selectedProject.canvaUrl) && (
                 <div className="modal-actions-bar">
@@ -1007,6 +1239,17 @@ export default function Page() {
                       style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem' }}
                     >
                       <BookOpen size={15} /> Medium Article <ExternalLink size={13} />
+                    </a>
+                  )}
+                  {selectedProject.paperUrl && (
+                    <a
+                      className="button button-solid"
+                      href={selectedProject.paperUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem' }}
+                    >
+                      <BookOpen size={15} /> View Paper via DOI <ExternalLink size={13} />
                     </a>
                   )}
                   {selectedProject.videoUrl && (
