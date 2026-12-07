@@ -371,7 +371,7 @@ export const cvProjects: ProjectItem[] = [
     title:
       'The Wizard of Taste: Demonstrating Multisensory Eating with Electrical Taste and Bone-conduction Auditory Seasoning',
     year: '2026',
-    subtitle: 'Human-Computer Interaction (HCI) | Electrical Taste | Bone-Conduction Audio | CHI EA \'26',
+    subtitle: 'Human-Computer Interaction (HCI) | Electrical Taste | Bone-Conduction Audio | ACM CHI 2026',
     categories: ['Human Computer Interaction (HCI)'],
     description: [
       'Spoon-based multisensory eating interface developed at Exertion Games Lab, Monash University, combining electrical taste stimulation with bone-conduction auditory seasoning.',
@@ -380,7 +380,7 @@ export const cvProjects: ProjectItem[] = [
       'Winner of a Popular Choice Honorable Mention award at ACM CHI 2026 in Barcelona, Spain.',
     ],
     metrics: [
-      { label: 'Venue', value: 'ACM CHI EA \'26' },
+      { label: 'Venue', value: 'ACM CHI 2026' },
       { label: 'Recognition', value: 'Popular Choice Honorable Mention' },
       { label: 'Interface', value: 'Spoon-Based HCI' },
       { label: 'DOI', value: '10.1145/3772363.3799379' },
@@ -473,9 +473,9 @@ export const cvBlogs: BlogItem[] = [
   {
     id: 'chi-2026-journey-barcelona',
     title: 'CHI 2026 Journey: Presenting, Exploring, and Connecting at CHI ’26 in Barcelona 🇪🇸',
-    detail: 'Reflections, interactive demonstrations, and global research connections at ACM CHI 2026.',
+    detail: 'Interactive demonstrations, and global research connections at ACM CHI 2026.',
     summary:
-      'Reflections and experiences presenting research, demonstrating interactive multisensory technologies, and connecting with the international HCI community at ACM CHI 2026 in Barcelona, Spain.',
+      'Experiences presenting research, demonstrating interactive multisensory technologies, and connecting with the international HCI community at ACM CHI 2026 in Barcelona, Spain.',
     thumbnail: '/images/blogs/chi-2026-journey.jpg',
     href: 'https://medium.com/@SPSMadusanka/712d8794a31b',
     venue: 'Medium',
