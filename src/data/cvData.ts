@@ -173,15 +173,15 @@ export const cvEducation: EducationItem[] = [
 ]
 
 export const cvExperience: ExperienceItem[] = [
-  {
-    id: 'uom-undergraduate-experience',
-    period: '2023 - Present',
-    title: 'Undergraduate, Department of Electronic and Telecommunication Engineering',
-    place: 'University of Moratuwa, Sri Lanka',
-    detail:
-      'Electronic and Telecommunication Engineering undergraduate at the University of Moratuwa, Sri Lanka, specialising in Electronics and Biomedical Engineering.',
-    images: [],
-  },
+  // {
+  //   id: 'uom-undergraduate-experience',
+  //   period: '2023 - Present',
+  //   title: 'Undergraduate, Department of Electronic and Telecommunication Engineering',
+  //   place: 'University of Moratuwa, Sri Lanka',
+  //   detail:
+  //     'Electronic and Telecommunication Engineering undergraduate at the University of Moratuwa, Sri Lanka, specialising in Electronics and Biomedical Engineering.',
+  //   images: [],
+  // },
   {
     id: 'monash-research-assistant',
     period: '2026',
