@@ -188,7 +188,7 @@ export const cvExperience: ExperienceItem[] = [
     title: 'Onsite Research Assistant',
     place: 'Exertion Games Lab, Monash University, Clayton, VIC, Australia.',
     detail:
-      'Conducted interdisciplinary research at the Exertion Games Lab, Monash University, across Human-Computer Interaction (HCI), HFI, wearable technology, and portable health devices. Gained hands-on hardware prototyping experience in mixed-signal multilayer PCB layout design, DFM, firmware and hardware debugging, SMD soldering, 3D modelling, and rapid prototyping with 3D printing — mentored by Associate Professor Dr. Don Samitha Elvitigala and supported by Professor Florian “Floyd” Mueller, Associate Professor Phoebe Toups Dugas, and Hongyue Wang.',
+      'Conducted interdisciplinary research at the Exertion Games Lab, Monash University, across Human-Computer Interaction (HCI), HFI, wearable technology, and portable health devices. Gained hands-on hardware prototyping experience in mixed-signal multilayer PCB layout design, DFM, firmware and hardware debugging, SMD soldering, 3D modelling, and rapid prototyping with 3D printing, mentored by Associate Professor Dr. Don Samitha Elvitigala and supported by Professor Florian “Floyd” Mueller, Associate Professor Phoebe Toups Dugas, and Hongyue Wang.',
     images: [
       '/images/experience/monash/monash-1.jpg',
       '/images/experience/monash/monash-2.jpg',
@@ -202,7 +202,7 @@ export const cvProjects: ProjectItem[] = [
   {
     id: 'emg-imu-biofeedback',
     title: 'EMG and IMU-Informed Closed-Loop Biofeedback for Exercise Quality Improvement (Final Year Project)',
-    year: '2026–2027',
+    year: 'Ongoing',
     subtitle: 'Wearable | HCI | STM32H7 | 6 Layer Mixed Signal PCB | ADS1299 | Haptic Mortors',
     categories: [
       'Medical Instrumentation',
