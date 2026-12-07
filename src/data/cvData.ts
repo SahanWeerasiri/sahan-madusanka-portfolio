@@ -473,9 +473,9 @@ export const cvBlogs: BlogItem[] = [
   {
     id: 'chi-2026-journey-barcelona',
     title: 'CHI 2026 Journey: Presenting, Exploring, and Connecting at CHI ’26 in Barcelona 🇪🇸',
-    detail: 'Reflections, interactive demonstrations, and global research connections at ACM CHI 2026.',
+    detail: 'Interactive demonstrations, and global research connections at ACM CHI 2026.',
     summary:
-      'Reflections and experiences presenting research, demonstrating interactive multisensory technologies, and connecting with the international HCI community at ACM CHI 2026 in Barcelona, Spain.',
+      'Experiences presenting research, demonstrating interactive multisensory technologies, and connecting with the international HCI community at ACM CHI 2026 in Barcelona, Spain.',
     thumbnail: '/images/blogs/chi-2026-journey.jpg',
     href: 'https://medium.com/@SPSMadusanka/712d8794a31b',
     venue: 'Medium',
