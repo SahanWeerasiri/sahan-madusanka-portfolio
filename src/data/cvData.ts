@@ -12,6 +12,7 @@ export interface ProjectItem {
   images?: string[]
   githubUrl?: string
   articleUrl?: string
+  paperUrl?: string
   canvaUrl?: string
   videoUrl?: string
   order: number
@@ -84,6 +85,7 @@ export interface CompetitionItem {
   award: string
   image?: string
   link?: string
+  githubUrl?: string
 }
 
 export interface AthleticItem {
@@ -93,6 +95,7 @@ export interface AthleticItem {
   period: string
   description: string
   badge: string
+  image?: string
 }
 
 export interface LeadershipItem {
@@ -134,16 +137,17 @@ export const cvProfile = {
   linkedinHandle: 'Sahan Madusanka',
   github: 'https://github.com/Madusanka20',
   githubHandle: 'Madusanka20',
+  googleScholar: 'https://scholar.google.com/citations?user=ER6lL2QAAAAJ&hl=en',
   cvUrl: '/CV_Sahan_Madusanka.pdf',
   summary:
-    'Electronic Engineer specializing in Biomedical Engineering and Embedded Systems, with hands-on experience in Analog/Digital electronics, High-Speed/ Mixed-Signal PCB design, Firmware Development, and Wearable Medical Devices, and Human-Computer Interaction (HCI) backed by practical knowledge in IC and VLSI design.',
+    'Electronic Engineer specializing in Biomedical Engineering and Embedded Systems, with hands-on experience in Analog/Digital electronics, High-Speed/ Mixed-Signal PCB design, Firmware Development, Wearable Medical Devices, and Human-Computer Interaction (HCI) backed by practical knowledge in VLSI/ASIC design.',
 }
 
 export const cvEducation: EducationItem[] = [
   {
     id: 'uom-biomedical',
     institution: 'University Of Moratuwa - Sri Lanka',
-    degree: 'B.Sc. (Hons) in Biomedical Engineering (Department Of Electronic and telecommunication Engineering )',
+    degree: 'B.Sc. (Hons) in Electronic and telecommunication Engineering (Biomedical Engineering)',
     period: '2023 - Present',
     location: 'Moratuwa, Sri Lanka',
     status: 'Undergraduate (Final Semester ) CGPA : 3.70',
@@ -181,10 +185,10 @@ export const cvExperience: ExperienceItem[] = [
   {
     id: 'monash-research-assistant',
     period: '2026',
-    title: 'Onsite Reserch Assistant',
-    place: 'Exertion Games Lab , Monash University , Clayton , VIC . Australia.',
+    title: 'Onsite Research Assistant',
+    place: 'Exertion Games Lab, Monash University, Clayton, VIC, Australia.',
     detail:
-      'ACM CHI 2026 Conference in Barcelona , Spain on Human Factors in Computing Systems Demo & Poster Paper Presentations.',
+      'Conducted interdisciplinary research at the Exertion Games Lab, Monash University, across Human-Computer Interaction (HCI), HFI, wearable technology, and portable health devices. Gained hands-on hardware prototyping experience in mixed-signal multilayer PCB layout design, DFM, firmware and hardware debugging, SMD soldering, 3D modelling, and rapid prototyping with 3D printing — mentored by Associate Professor Dr. Don Samitha Elvitigala and supported by Professor Florian “Floyd” Mueller, Associate Professor Phoebe Toups Dugas, and Hongyue Wang.',
     images: [
       '/images/experience/monash/monash-1.jpg',
       '/images/experience/monash/monash-2.jpg',
@@ -195,94 +199,6 @@ export const cvExperience: ExperienceItem[] = [
 ]
 
 export const cvProjects: ProjectItem[] = [
-  {
-    id: 'smart-holter-monitor',
-    title: 'Smart Holter Monitor',
-    year: '2025',
-    subtitle: '5 Lead ECG(ADS1293) | ECG Anomaly Detection | FreeRTOS | IOT',
-    categories: [
-      'Medical Instrumentation',
-      'Wearables',
-      'BioSignal Processing',
-      'PCB Designing',
-      'Circuit Designing',
-      'Human Computer Interaction (HCI)',
-    ],
-    description: [
-      'Developed an Holter system using the medical-grade ADS1293 ECG AFE to record and securely send ECG data to the cloud.',
-      '4-layer mixed signal PCB with a ground layer, accurate trace widths, and medical-grade components for reliable signal quality.',
-      'Automatic reports and a mobile/web app for real-time ECG review and patient history.',
-      'LSTM-based machine learning model to detect cardiac anomalies.',
-    ],
-    metrics: [
-      { label: 'ECG Leads', value: '5-Lead (ADS1293)' },
-      { label: 'PCB', value: '4-layer mixed signal' },
-      { label: 'System', value: 'FreeRTOS & IoT' },
-      { label: 'Intelligence', value: 'LSTM Anomaly Detection' },
-    ],
-    tags: ['ADS1293', 'FreeRTOS', 'IoT', '4-Layer PCB', 'LSTM', 'ECG'],
-    images: [
-      '/images/projects/smart-holter-monitor/3d.jpg',
-      '/images/projects/smart-holter-monitor/pcb.jpg',
-      '/images/projects/smart-holter-monitor/altium.jpg',
-      '/images/projects/smart-holter-monitor/system.jpg',
-      '/images/projects/smart-holter-monitor/ads.jpg',
-      '/images/projects/smart-holter-monitor/ecg.jpg',
-    ],
-    githubUrl: 'https://github.com/SahanWeerasiri/Smart_Holter_Monitor',
-    order: 1,
-  },
-  {
-    id: 'chopper-instrumentation-amplifier',
-    title: 'Chopper-Stabilized Instrumentation Amplifier',
-    year: '2026',
-    subtitle: 'Analog Circuit Design | Mixed-Signal PCB Design | Noise Reduction',
-    categories: ['Circuit Designing', 'PCB Designing', 'Medical Instrumentation', 'BioSignal Processing'],
-    description: [
-      'Designed a 4-layer mixed-signal PCB for a chopper-based instrumentation amplifier using TMUX1111 analog switches and TLV9064 operational amplifiers.',
-      'Integrated ESP32-WROOM-32 GPIO clock generation, with dedicated ground planes, via stitching, & local decoupling for improved signal integrity.',
-      'Focused on minimizing switching noise, clock feedthrough, and parasitic coupling in sensitive analog signal paths.',
-    ],
-    metrics: [
-      { label: 'Switches', value: 'TMUX1111' },
-      { label: 'Op-Amps', value: 'TLV9064' },
-      { label: 'Clock Gen', value: 'ESP32-WROOM-32' },
-      { label: 'PCB Stackup', value: '4-Layer Mixed-Signal' },
-    ],
-    tags: ['Analog Circuit Design', 'Mixed-Signal PCB', 'TMUX1111', 'TLV9064', 'ESP32', 'Noise Reduction'],
-    images: [
-      '/images/projects/chopper-amplifier/diagram.png',
-      '/images/projects/chopper-amplifier/3d-view.jpg',
-      '/images/projects/chopper-amplifier/copper-layer.jpg',
-      '/images/projects/chopper-amplifier/top-layer.jpg',
-    ],
-    githubUrl: 'https://github.com/Madusanka20/Chopper-Stabilized-Instrumentation-Amplifier',
-    articleUrl: 'https://medium.com/@SPSMadusanka/designing-a-chopper-stabilized-instrumentation-amplifier-pcb-e282cb8994ae',
-    order: 2,
-  },
-  {
-    id: 'zynq-high-speed-pcb',
-    title: 'Zynq-7000 High-Speed PCB with Gigabit Ethernet',
-    year: 'Ongoing',
-    subtitle: 'High-Speed PCB Design | DDR3 Memory Interface | Signal Integrity',
-    categories: ['PCB Designing', 'FPGA', 'Circuit Designing'],
-    description: [
-      'Designing a multilayer PCB schematic and layout for a Xilinx Zynq-7000 SoC (XC7Z007S) integrating DDR3 memory and Gigabit Ethernet.',
-      'Working on component integration and high-speed interface involving DDR3, RTL8211F Ethernet PHY, and RJ45 magnetics.',
-      'Focusing on PCB stack-up planning, power distribution, decoupling, grounding, and signal-integrity considerations for high-speed digital interfaces.',
-    ],
-    metrics: [
-      { label: 'SoC', value: 'Xilinx Zynq-7000 (XC7Z007S)' },
-      { label: 'Memory', value: 'DDR3 Interface' },
-      { label: 'Ethernet', value: 'RTL8211F PHY + RJ45' },
-      { label: 'Design Scope', value: 'Multilayer Signal Integrity' },
-    ],
-    tags: ['Zynq-7000', 'DDR3', 'Gigabit Ethernet', 'RTL8211F', 'Signal Integrity', 'Altium'],
-    order: 3,
-    images: [
-      '/images/projects/zynq/img.jpeg'
-    ]
-  },
   {
     id: 'emg-imu-biofeedback',
     title: 'EMG and IMU-Informed Closed-Loop Biofeedback for Exercise Quality Improvement (Final Year Project)',
@@ -309,16 +225,176 @@ export const cvProjects: ProjectItem[] = [
     ],
     tags: ['STM32H745', 'ADS1299', 'BLE', 'HCI', 'DRV2605L', '6-Layer PCB', 'Wearables'],
     // canvaUrl: 'https://canva.link/h1td35nkyhusalb',
-    order: 4,
+    order: 1,
     images: [
       '/images/projects/final/image.png'
     ]
   },
   {
+    id: 'zynq-high-speed-pcb',
+    title: 'Zynq-7000 High-Speed PCB with Gigabit Ethernet',
+    year: 'Ongoing',
+    subtitle: 'High-Speed PCB Design | DDR3 Memory Interface | Ball Grid Array Routing',
+    categories: ['PCB Designing', 'FPGA', 'Circuit Designing'],
+    description: [
+      'Designing a multilayer PCB schematic and layout for a Xilinx Zynq-7000 SoC (XC7Z007S) integrating DDR3 memory and Gigabit Ethernet.',
+      'Working on component integration and high-speed interface involving DDR3, RTL8211F Ethernet PHY, and RJ45 magnetics.',
+      'PCB stack-up planning, power distribution, decoupling, grounding, signal-integrity and reduce crosstalk for high-speed digital interfaces with BGA routing.',
+    ],
+    metrics: [
+      { label: 'SoC', value: 'Xilinx Zynq-7000 (XC7Z007S)' },
+      { label: 'Memory', value: 'DDR3 Interface' },
+      { label: 'Ethernet', value: 'RTL8211F PHY + RJ45' },
+      { label: 'Design Scope', value: 'BGA Routing & Crosstalk Reduction' },
+    ],
+    tags: ['Zynq-7000', 'DDR3', 'Gigabit Ethernet', 'RTL8211F', 'BGA Routing', 'Signal Integrity', 'Altium'],
+    order: 2,
+    images: [
+      '/images/projects/zynq/img.jpeg'
+    ],
+    articleUrl: 'https://medium.com/@SPSMadusanka/611550bc58fb'
+  },
+  {
+    id: 'smart-holter-monitor',
+    title: 'Smart Holter Monitor : PCB Design & Firmware',
+    year: '2025',
+    subtitle: '5 Lead ECG | STM32U5 | Product Design | FreeRTOS | IOT | ADS1293',
+    categories: [
+      'Medical Instrumentation',
+      'Wearables',
+      'BioSignal Processing',
+      'PCB Designing',
+      'Circuit Designing',
+    ],
+    description: [
+      'A holter system using the TI’s medical grade ADS1293 AFE to record and securely send ECG data to the cloud.',
+      '4-layer mixed signal PCB with 2 ground layers, accurate trace widths, via stitching and medical grade components for reliable signal quality.',
+      'Automatic reports and a mobile/web app for real-time ECG review and patient history.',
+      'LSTM-based machine learning model to detect cardiac anomalies.',
+    ],
+    metrics: [
+      { label: 'ECG Leads', value: '5-Lead (ADS1293)' },
+      { label: 'MCU', value: 'STM32U5' },
+      { label: 'PCB', value: '4-Layer (2 Ground Layers)' },
+      { label: 'System', value: 'FreeRTOS & IoT' },
+      { label: 'Intelligence', value: 'LSTM Anomaly Detection' },
+    ],
+    tags: ['STM32U5', 'ADS1293', 'FreeRTOS', 'IoT', '4-Layer PCB', 'Via Stitching', 'LSTM', 'ECG'],
+    images: [
+      '/images/projects/smart-holter-monitor/3d.jpg',
+      '/images/projects/smart-holter-monitor/pcb.jpg',
+      '/images/projects/smart-holter-monitor/altium.jpg',
+      '/images/projects/smart-holter-monitor/system.jpg',
+      '/images/projects/smart-holter-monitor/ads.jpg',
+      '/images/projects/smart-holter-monitor/ecg.jpg',
+    ],
+    githubUrl: 'https://github.com/SahanWeerasiri/Smart_Holter_Monitor',
+    articleUrl:
+      'https://medium.com/@SPSMadusanka/designing-a-portable-bluetooth-ecg-monitor-from-pcb-design-to-embedded-firmware-7c71705af5b7',
+    order: 3,
+  },
+  {
+    id: 'chopper-instrumentation-amplifier',
+    title: 'Chopper-Stabilized Instrumentation Amplifier',
+    year: '2026',
+    subtitle: 'Analog Circuit Design | Mixed-Signal PCB Design | Noise Reduction',
+    categories: ['Circuit Designing', 'PCB Designing', 'Medical Instrumentation', 'BioSignal Processing'],
+    description: [
+      'Designed a 4-layer mixed-signal PCB for a chopper-based instrumentation amplifier using TMUX1111 analog switches and TLV9064 operational amplifiers.',
+      'ESP32-WROOM-32 GPIO clock generation, with dedicated ground planes, via stitching, analog digital separation in placement, & local decoupling for improved signal integrity.',
+      'Focused on minimizing switching noise, clock feedthrough, and parasitic coupling in sensitive analog signal paths.',
+    ],
+    metrics: [
+      { label: 'Switches', value: 'TMUX1111' },
+      { label: 'Op-Amps', value: 'TLV9064' },
+      { label: 'Clock Gen', value: 'ESP32-WROOM-32' },
+      { label: 'PCB Stackup', value: '4-Layer Mixed-Signal' },
+    ],
+    tags: ['Analog Circuit Design', 'Mixed-Signal PCB', 'TMUX1111', 'TLV9064', 'ESP32', 'Noise Reduction'],
+    images: [
+      '/images/projects/chopper-amplifier/diagram.png',
+      '/images/projects/chopper-amplifier/3d-view.jpg',
+      '/images/projects/chopper-amplifier/copper-layer.jpg',
+      '/images/projects/chopper-amplifier/top-layer.jpg',
+    ],
+    githubUrl: 'https://github.com/Madusanka20/Chopper-Stabilized-Instrumentation-Amplifier',
+    articleUrl: 'https://medium.com/@SPSMadusanka/designing-a-chopper-stabilized-instrumentation-amplifier-pcb-e282cb8994ae',
+    order: 4,
+  },
+  {
+    id: 'fpga-hardware-acceleration',
+    title: 'FPGA Hardware Acceleration for Real-Time Signal Processing and Edge AI',
+    year: '2026–2027',
+    subtitle: 'FPGA | Signal Processing | Vivado | Hardware Acceleration',
+    categories: ['FPGA'],
+    description: [
+      'Building a Zynq-based sensor processing and Edge AI platform using the Digilent Zybo board.',
+      'Real-time signal processing in FPGA hardware and integrate it with the ARM processor using AXI and DMA. FPGA based AI acceleration.',
+    ],
+    metrics: [
+      { label: 'Board', value: 'Digilent Zybo (Zynq)' },
+      { label: 'Architecture', value: 'ARM + FPGA Hardware' },
+      { label: 'Interconnect', value: 'AXI & DMA' },
+      { label: 'Toolchain', value: 'Vivado' },
+    ],
+    tags: ['FPGA', 'Zynq', 'Digilent Zybo', 'Vivado', 'AXI', 'DMA', 'Signal Processing', 'Edge AI'],
+    articleUrl:
+      'https://medium.com/@SPSMadusanka/exploring-fpga-hardware-acceleration-for-real-time-signal-processing-and-edge-ai-11fc6217673d',
+    order: 5,
+    images: ['/images/projects/hardware/image.png']
+  },
+  {
+    id: 'inbite-project',
+    title: 'InBite: Towards Designing Real-time Configurable Auditory Dining Experience for Each Bite',
+    year: '2026',
+    subtitle: 'Human-Computer Interaction (HCI) | Human-Food Interaction | Smart Fork | ACM CHI 2026',
+    categories: ['Human Computer Interaction (HCI)', 'PCB Designing'],
+    description: [
+      'Interactive smart fork and mobile companion app designed at Exertion Games Lab, Monash University, for multisensory dining experiences.',
+      'Allows diners to generate AI-backed music grounded in their current sensory state and transfer audio to the fork for playback.',
+      'Uses fork-integrated sensors to track ingestion trajectories and intake states, dynamically modulating the audio response in real-time for each bite.',
+      'Published and presented at the ACM CHI 2026 Conference on Human Factors in Computing Systems in Barcelona, Spain.',
+    ],
+    metrics: [
+      { label: 'Venue', value: 'ACM CHI 2026' },
+      { label: 'Lab', value: 'Exertion Games Lab' },
+      { label: 'Domain', value: 'HCI / Auditory Dining' },
+      { label: 'DOI', value: '10.1145/3772363.3799269' },
+    ],
+    tags: ['HCI', 'Human-Food Interaction', 'ACM CHI 2026', 'Smart Fork', 'Auditory Dining', 'Monash University'],
+    images: ['/images/projects/inbite/img.jpeg'],
+    paperUrl: 'https://doi.org/10.1145/3772363.3799269',
+    order: 6,
+  },
+  {
+    id: 'wizard-of-taste-project',
+    title:
+      'The Wizard of Taste: Demonstrating Multisensory Eating with Electrical Taste and Bone-conduction Auditory Seasoning',
+    year: '2026',
+    subtitle: 'Human-Computer Interaction (HCI) | Electrical Taste | Bone-Conduction Audio | CHI EA \'26',
+    categories: ['Human Computer Interaction (HCI)'],
+    description: [
+      'Spoon-based multisensory eating interface developed at Exertion Games Lab, Monash University, combining electrical taste stimulation with bone-conduction auditory seasoning.',
+      'Uses electrical stimulation to evoke taste sensations and bone-conduction audio so sound and taste remain perceptible primarily when the spoon is placed in the mouth.',
+      'Demonstrated across three interactive scenes — happy, scary, and calming — paired with churros, chocolate, and flan.',
+      'Winner of a Popular Choice Honorable Mention award at ACM CHI 2026 in Barcelona, Spain.',
+    ],
+    metrics: [
+      { label: 'Venue', value: 'ACM CHI EA \'26' },
+      { label: 'Recognition', value: 'Popular Choice Honorable Mention' },
+      { label: 'Interface', value: 'Spoon-Based HCI' },
+      { label: 'DOI', value: '10.1145/3772363.3799379' },
+    ],
+    tags: ['HCI', 'Human-Food Interaction', 'Electrical Taste', 'Bone Conduction', 'ACM CHI 2026', 'Monash University'],
+    images: ['/images/projects/wizard/fork.jpeg'],
+    paperUrl: 'https://doi.org/10.1145/3772363.3799379',
+    order: 7,
+  },
+  {
     id: 'analog-ecg-monitor',
     title: 'Analog ECG Monitor',
     year: '2024',
-    subtitle: 'Cuicuit Design | Higher order filter design | Biosignal Processing | FFT',
+    subtitle: 'Circuit Design | Higher order filter design | Biosignal Processing | FFT',
     categories: ['Medical Instrumentation', 'Circuit Designing', 'BioSignal Processing'],
     description: [
       'Fully analog circuit for process ECG obtained by wet electrodes.',
@@ -341,28 +417,28 @@ export const cvProjects: ProjectItem[] = [
     ],
     githubUrl: 'https://github.com/Banu-Liyanage/AnalogHeart-by-Meditrones',
     videoUrl: 'https://www.youtube.com/watch?v=D0-yDFhipIw',
-    order: 5,
+    order: 8,
   },
   {
     id: 'industrial-autonomous-mobile-robot',
     title: 'Industrial Autonomous Mobile Robot',
     year: '2025',
-    subtitle: 'Lidar | Slam | Nvidia Jetson Nano | IMU | |Molding Design (Solidworks)',
-    categories: ['Robotics', 'Circuit Designing'],
+    subtitle: 'Lidar | Slam | Nvidia Jetson Nano | IMU | Molding Design (Solidworks)',
+    categories: ['Robotics', 'Circuit Designing', 'PCB Designing'],
     description: [
       'Developed an autonomous mobile robot (AMR) integrating Lidar sensors, IMU, and closed loop stepper motors, utilizing SLAM algorithm for real-time navigation and obstacle avoidance.',
-      'Engineered hardware control via an MCU and Nvidia Jetson Nano, and designed custom mechanical components using SolidWorks.',
-      'This robot can be extended into a medical service robot for tasks like autonomous hospital navigation, medicine delivery, etc.',
+      'Hardware control via an STMF4 MCU and Nvidia Jetson Nano, and designed custom mechanical components using SolidWorks.',
     ],
     metrics: [
       { label: 'Navigation', value: 'LiDAR + SLAM' },
-      { label: 'Processing', value: 'NVIDIA Jetson Nano + MCU' },
+      { label: 'Processing', value: 'NVIDIA Jetson Nano + STMF4 MCU' },
       { label: 'Motors', value: 'Closed Loop Steppers' },
       { label: 'Mechanical', value: 'SolidWorks Custom Enclosure' },
     ],
-    tags: ['LiDAR', 'SLAM', 'Jetson Nano', 'IMU', 'SolidWorks', 'Robotics'],
+    tags: ['LiDAR', 'SLAM', 'STMF4', 'Jetson Nano', 'IMU', 'SolidWorks', 'Robotics'],
     githubUrl: 'https://github.com/AMR-Vanguard',
-    order: 6,
+    order: 9,
+    images: ['/images/projects/mobile-robot/image.png']
   },
   {
     id: 'autonomous-maze-robot',
@@ -389,7 +465,7 @@ export const cvProjects: ProjectItem[] = [
     ],
     githubUrl: 'https://github.com/KiranGunathilaka/Jerry2D2',
     videoUrl: 'https://www.youtube.com/watch?v=u92FBKe0Ezo',
-    order: 7,
+    order: 10,
   },
 ]
 
@@ -420,6 +496,32 @@ export const cvBlogs: BlogItem[] = [
     badge: 'Technical Blog',
     order: 2,
   },
+  {
+    id: 'zynq-7000-high-speed-pcb-blog',
+    title: 'Zynq-7000 High-Speed PCB with Gigabit Ethernet',
+    detail: 'Multilayer PCB stack-up, DDR3 routing, RTL8211F PHY, and signal integrity.',
+    summary:
+      'Designing a multilayer PCB schematic and layout for a Xilinx Zynq-7000 SoC (XC7Z007S) integrating DDR3 memory and Gigabit Ethernet, covering BGA routing, decoupling, and crosstalk reduction.',
+    thumbnail: '/images/projects/zynq/img.jpeg',
+    href: 'https://medium.com/@SPSMadusanka/611550bc58fb',
+    venue: 'Medium',
+    badge: 'Technical Blog',
+    readTime: '4 min read',
+    order: 3,
+  },
+  {
+    id: 'fpga-hardware-acceleration-blog',
+    title: 'Exploring FPGA Hardware Acceleration for Real-Time Signal Processing and Edge AI',
+    detail: 'Zynq sensor processing, AXI/DMA integration, and FPGA AI acceleration.',
+    summary:
+      'Building a Zynq-based sensor processing and Edge AI platform using the Digilent Zybo board, integrating real-time FPGA signal processing hardware with the ARM processor via AXI and DMA.',
+    thumbnail: '/images/projects/hardware/image.png',
+    href: 'https://medium.com/@SPSMadusanka/11fc6217673d',
+    venue: 'Medium',
+    badge: 'Technical Blog',
+    readTime: '3 min read',
+    order: 4,
+  },
 ]
 
 export const cvPublications: PublicationItem[] = [
@@ -433,7 +535,7 @@ export const cvPublications: PublicationItem[] = [
     thumbnail: '/images/publications/InBite.jpeg',
     href: 'https://doi.org/10.1145/3772363.3799269',
     venue: 'ACM CHI 2026',
-    badge: 'Conference Paper',
+    badge: 'Conference Paper - Poster',
     order: 1,
   },
   {
@@ -446,9 +548,22 @@ export const cvPublications: PublicationItem[] = [
       'Interactive demonstration paper presenting multisensory eating with electrical taste and bone-conduction auditory seasoning. Winner of Popular Choice Honorable Mention at ACM CHI 2026.',
     thumbnail: '/images/publications/wizard.jpeg',
     href: 'https://doi.org/10.1145/3772363.3799379',
-    venue: 'CHI EA \'26',
-    badge: 'Honorable Mention',
+    venue: 'ACM CHI 2026',
+    badge: 'Honorable Mention - Demo',
     order: 2,
+  },
+  {
+    id: 'forkestra-ijhcs-2026',
+    title:
+      'Forkestra: Exploring the Design of Live Sonic Co-Configuration Across the Kitchen and Dining Table in Restaurant Dining',
+    detail:
+      'Wang, H., Zheng, Y., Madusanka, S. P. S., Fang, Z., Luo, H., Wu, Y., Deng, J., Li, Z., Montoya Vega, M. F., Elvitigala, D. S., & Florian \'Floyd\' Mueller. Submitted to International Journal of Human-Computer Studies (2026) — Under Review.',
+    summary:
+      'Presents Forkestra, a set of interactive forks enabling chefs and diners to reshape an ongoing stream of AI-generated music through spoken prompts while producing responsive real-time sonification. Evaluated in a restaurant study with three professional chefs and 13 diners, deriving five themes and six design implications for HFI.',
+    venue: 'IJHCS 2026',
+    badge: 'Under Review',
+    order: 3,
+    thumbnail: '/images/publications/fork.jpeg',
   },
 ]
 
@@ -478,6 +593,7 @@ export const cvCompetitions: CompetitionItem[] = [
     award: 'Champions',
     image: '/images/achievements/sliot.jpg',
     link: 'https://www.linkedin.com/posts/sahan-madusanka-64347223a_smartcare-sliot2025-iot-ugcPost-7324073720589778945-DuM5/',
+    githubUrl: 'https://github.com/SahanWeerasiri/Smart_Holter_Monitor',
   },
   {
     id: 'iesl-robogames-2024',
@@ -488,6 +604,7 @@ export const cvCompetitions: CompetitionItem[] = [
     award: '1st Runner Up',
     image: '/images/achievements/robogames2.png',
     link: 'https://www.linkedin.com/posts/sahan-madusanka-64347223a_robotics-pathplanning-dfs-ugcPost-7317760589399736320-o942/',
+    githubUrl: 'https://github.com/Madusanka20/IESL_RoboGames_2024',
   },
   {
     id: 'sliit-robofest-2024',
@@ -499,6 +616,7 @@ export const cvCompetitions: CompetitionItem[] = [
     award: '1st Runner Up',
     image: '/images/projects/maze-robot/bot.jpg',
     link: 'https://www.linkedin.com/posts/sahan-madusanka-64347223a_sliitrobofest-jerry2d2-robotics-ugcPost-7294718554132688896-T1aR/',
+    githubUrl: 'https://github.com/KiranGunathilaka/micromouse-platformio',
   },
   {
     id: 'ieee-micromaze-2024',
@@ -509,6 +627,7 @@ export const cvCompetitions: CompetitionItem[] = [
     award: '1st Runner Up',
     image: '/images/achievements/micromaze.jpg',
     link: 'https://www.linkedin.com/posts/sahan-madusanka-64347223a_micromaze-ieeeiit-ieeeras-ugcPost-7292701072014331904-VPHd/',
+    githubUrl: 'https://github.com/KiranGunathilaka/micromouse-platformio',
   },
 ]
 
@@ -520,6 +639,7 @@ export const cvAthletics: AthleticItem[] = [
     period: '2024 / 2025 / 2026',
     description: 'Champions across three consecutive inter-university championships.',
     badge: 'Champions (3x)',
+    image: '/images/achievements/swimming/img1.jpeg',
   },
   {
     id: 'university-colors-swimming',
@@ -528,6 +648,7 @@ export const cvAthletics: AthleticItem[] = [
     period: '2024 / 2025',
     description: 'Awarded colors in recognition of excellence in individual swimming performance.',
     badge: 'University Colors',
+    image: '/images/achievements/swimming/img2.jpeg',
   },
 ]
 
@@ -562,13 +683,13 @@ export const cvCertifications: CertificationItem[] = [
     id: 'healthcare-systems-engineering',
     title: 'Foundation of Healthcare Systems Engineering',
     issuer: 'Healthcare Systems Engineering',
-    description: 'FDA approvals, workflow modeling, quality improvement, health informatics basics.',
+    description: 'FDA approvals, IEC Standards, quality improvement, health informatics basics.',
     link: 'https://www.linkedin.com/posts/share-7143785694706950145-HI9y/',
   },
 ]
 
 export const cvSkills = {
-  hardwarePlatforms: ['STM32', 'FPGA ( Xilinx / Basics)', 'nRF', 'Esp32/ Arduino'],
+  hardwarePlatforms: ['STM32', 'FPGA ( Xilinx)', 'nRF', 'Esp32/ Arduino'],
   developerTools: [
     'Altium PCB Designer',
     'VS Code',
@@ -578,10 +699,10 @@ export const cvSkills = {
     'Ansys',
   ],
   programmingAndHdls: ['Python', 'C/C++', 'HDL ( System Verilog)', 'MATLAB'],
-  other: ['Linux ( Basics )', 'NumPy', 'Latex / Overleaf'],
+  other: ['Linux ( Basics )', 'NumPy', 'Latex / Overleaf', 'MS Office'],
   interestAreas: [
-    'PCB Designing and Debugging ( HighSpeed / RF / Mixed Signal )',
-    'Cuircuit Designing',
+    'PCB Designing and Debugging ( High-Speed / RF / Mixed Signal )',
+    'Circuit Designing',
     'Medical instrumentation , Warables',
     'Human Computer Interaction (HCI)',
     'IC Designing (ASIC) / FPGA',
@@ -595,7 +716,7 @@ export const cvCoursework = [
   'Medical Electronics & Instrumentation BM4111',
   'Data Structures and Algorithm CS2023',
   'Intro. telecommunication & Network EN1054',
-  'Numerical Methods MA3024',
+  'Robotics EN3563',
   'Calculus MA2024 / Linear Algebra MA2034',
   'Signals & Systems EN2063',
   'Analog Circuit Design EN2091',

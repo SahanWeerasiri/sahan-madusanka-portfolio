@@ -420,6 +420,104 @@ export function TechIcon({ name, className = '', size = 16 }: TechIconProps) {
     )
   }
 
+  // 17. MS Office
+  if (normalized.includes('ms office') || normalized.includes('office')) {
+    return (
+      <svg
+        width={size}
+        height={size}
+        viewBox="0 0 24 24"
+        fill="none"
+        className={className}
+        aria-hidden="true"
+      >
+        <path
+          d="M14.5 2.5L5 5.8V18.2L8.5 16.9V7.6L14.5 6V18.8L5 18.2L14.5 21.5L19 20.1V3.9L14.5 2.5Z"
+          fill="#EB3C00"
+        />
+      </svg>
+    )
+  }
+
+  // 18. LinkedIn
+  if (normalized.includes('linkedin')) {
+    return (
+      <svg
+        width={size}
+        height={size}
+        viewBox="0 0 24 24"
+        fill="none"
+        className={className}
+        aria-hidden="true"
+      >
+        <rect x="2" y="2" width="20" height="20" rx="4" fill="#0A66C2" />
+        <circle cx="7.5" cy="7.5" r="1.4" fill="#FFFFFF" />
+        <rect x="6.25" y="10" width="2.5" height="8" rx="0.5" fill="#FFFFFF" />
+        <path
+          d="M11 10H13.4V11.15C13.85 10.45 14.75 9.85 16 9.85C18.1 9.85 19 11.1 19 13.4V18H16.5V13.85C16.5 12.75 16.05 12 15.05 12C14.05 12 13.5 12.7 13.5 13.85V18H11V10Z"
+          fill="#FFFFFF"
+        />
+      </svg>
+    )
+  }
+
+  // 19. GitHub
+  if (normalized.includes('github')) {
+    return (
+      <svg
+        width={size}
+        height={size}
+        viewBox="0 0 24 24"
+        fill="currentColor"
+        className={className}
+        aria-hidden="true"
+      >
+        <path
+          fillRule="evenodd"
+          clipRule="evenodd"
+          d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"
+        />
+      </svg>
+    )
+  }
+
+  // 20. Google Scholar
+  if (normalized.includes('scholar')) {
+    return (
+      <svg
+        width={size}
+        height={size}
+        viewBox="0 0 24 24"
+        fill="none"
+        className={className}
+        aria-hidden="true"
+      >
+        <path d="M12 3L2 9.5L12 16L22 9.5L12 3Z" fill="#4285F4" />
+        <path d="M12 3L22 9.5L12 16V3Z" fill="#356AC3" />
+        <circle cx="12" cy="14.5" r="5.5" fill="#A0C3FF" />
+        <path d="M12 9A5.5 5.5 0 0 0 6.5 14.5A5.5 5.5 0 0 0 12 20V9Z" fill="#76A7FA" />
+      </svg>
+    )
+  }
+
+  // 21. Medium
+  if (normalized.includes('medium')) {
+    return (
+      <svg
+        width={size}
+        height={size}
+        viewBox="0 0 24 24"
+        fill="currentColor"
+        className={className}
+        aria-hidden="true"
+      >
+        <circle cx="6.75" cy="12" r="4.75" />
+        <ellipse cx="15.2" cy="12" rx="2.4" ry="4.4" />
+        <ellipse cx="20.1" cy="12" rx="1.15" ry="3.9" />
+      </svg>
+    )
+  }
+
   // Default fallback chip icon (circuited microchip)
   return (
     <svg
