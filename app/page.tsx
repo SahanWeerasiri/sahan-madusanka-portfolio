@@ -487,8 +487,14 @@ export default function Page() {
                 key={item.id}
               >
                 <div className="achieve-card-top">
-                  <span className="achieve-badge">{item.period}</span>
-                  <span className="achieve-year">0{index + 1}</span>
+                  <div className="achieve-badges-group">
+                    {item.period.map((period, periodIndex) => (
+                      <span className="achieve-badge" key={`${item.id}-period-${periodIndex}`}>
+                        {period}
+                      </span>
+                    ))}
+                  </div>
+                  <span className="achieve-year">{String(index + 1).padStart(2, '0')}</span>
                 </div>
                 <h3 className="exp-title">{item.title}</h3>
                 <p className="exp-place">
