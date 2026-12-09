@@ -609,13 +609,13 @@ export default function Page() {
               })}
             </div>
 
-            {/* Competitions & Robotics */}
+            {/* Competitions */}
             <div className="achievement-block">
               <div className="achievement-block-header">
                 <h3>
-                  <Award size={20} color="var(--signal)" /> Competitions &amp; Robotics
+                  <Award size={20} color="var(--signal)" /> Competitions
                 </h3>
-                <p>National-level IoT, robotics, and micromouse competitions.</p>
+                <p>Product Design, IoT and Robotics</p>
               </div>
               <div className="achieve-grid">
                 {cvCompetitions.map((comp) => (
