@@ -46,7 +46,7 @@ export interface PublicationItem {
 
 export interface ExperienceItem {
   id: string
-  period: string
+  period: string[]
   title: string
   place: string
   detail: string
@@ -184,11 +184,11 @@ export const cvExperience: ExperienceItem[] = [
   // },
   {
     id: 'monash-research-assistant',
-    period: '2026',
+    period: ['November 2025 – June 2026 | On-site Researcher', 'June 2026 – Present | Remote Research Collaborator'],
     title: 'Onsite Research Assistant',
     place: 'Exertion Games Lab, Monash University, Clayton, VIC, Australia.',
     detail:
-      'Conducted interdisciplinary research at the Exertion Games Lab, Monash University, across Human-Computer Interaction (HCI), HFI, wearable technology, and portable health devices. Gained hands-on hardware prototyping experience in mixed-signal multilayer PCB layout design, DFM, firmware and hardware debugging, SMD soldering, 3D modelling, and rapid prototyping with 3D printing, mentored by Associate Professor Dr. Don Samitha Elvitigala and supported by Professor Florian “Floyd” Mueller, Associate Professor Phoebe Toups Dugas, and Hongyue Wang.',
+      'Conducted interdisciplinary research at the Exertion Games Lab, Monash University, exploring the intersection of Human-Computer Interaction (HCI), human factors, wearable technology, and portable health devices. Contributed to interactive hardware research and prototyping, gaining hands on experience in multilayer PCB design, DFM, embedded firmware and hardware debugging, SMD soldering, 3D modelling, and rapid prototyping. Also gained research and academic writing experience through contributions to CHI 2026 publications. Mentored by Associate Professor Dr. Don Samitha Elvitigala, Professor Florian “Floyd” Mueller, Associate Professor Phoebe Toups Dugas, and Mr.Hongyue Wang.',
     images: [
       '/images/experience/monash/monash-1.jpg',
       '/images/experience/monash/monash-2.jpg',
