@@ -140,7 +140,7 @@ export const cvProfile = {
   googleScholar: 'https://scholar.google.com/citations?user=ER6lL2QAAAAJ&hl=en',
   cvUrl: '/CV_Sahan_Madusanka.pdf',
   summary:
-    'Electronic Engineer specializing in Biomedical Engineering and Embedded Systems, with hands-on experience in Analog/Digital electronics, High-Speed/ Mixed-Signal PCB design, Firmware Development, Wearable Medical Devices, and Human-Computer Interaction (HCI) backed by practical knowledge in VLSI/ASIC design.',
+    'Electronic and Telecommunication Engineering : Specializing in Electronics and Biomedical Engineering, with hands on experience in analog and digital electronics, high speed and mixed signal PCB design, embedded firmware development, wearable biomedical devices, and FPGA based digital hardware design. Also strong interest in Human-Computer Interaction (HCI), particularly at the intersection of electronics and human centered technology, with project experience in interactive wearables, haptic systems, and biofeedback devices.',
 }
 
 export const cvEducation: EducationItem[] = [
