@@ -346,6 +346,18 @@ export default function Page() {
                           Code <ExternalLink size={12} />
                         </a>
                       )}
+                      {project.firmwareUrl && (
+                        <a
+                          href={project.firmwareUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          onClick={(event) => event.stopPropagation()}
+                          style={{ display: 'inline-flex', alignItems: 'center', gap: '3px' }}
+                          title="Firmware Repository"
+                        >
+                          Firmware <ExternalLink size={12} />
+                        </a>
+                      )}
                       {project.articleUrl && (
                         <a
                           href={project.articleUrl}
@@ -394,7 +406,7 @@ export default function Page() {
                           Slides <ExternalLink size={12} />
                         </a>
                       )}
-                      {!project.githubUrl && !project.articleUrl && !project.paperUrl && !project.videoUrl && !project.canvaUrl && (
+                      {!project.githubUrl && !project.firmwareUrl && !project.articleUrl && !project.paperUrl && !project.videoUrl && !project.canvaUrl && (
                         <ArrowUpRight size={14} />
                       )}
                     </div>
@@ -1220,6 +1232,7 @@ export default function Page() {
 
             {/* Action Buttons */}
             {(selectedProject.githubUrl ||
+              selectedProject.firmwareUrl ||
               selectedProject.articleUrl ||
               selectedProject.paperUrl ||
               selectedProject.videoUrl ||
@@ -1234,6 +1247,17 @@ export default function Page() {
                       style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem' }}
                     >
                       <Code2 size={15} /> Code Repository <ExternalLink size={13} />
+                    </a>
+                  )}
+                  {selectedProject.firmwareUrl && (
+                    <a
+                      className="button button-solid"
+                      href={selectedProject.firmwareUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem' }}
+                    >
+                      <Code2 size={15} /> Firmware Repository <ExternalLink size={13} />
                     </a>
                   )}
                   {selectedProject.articleUrl && (

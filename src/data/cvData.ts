@@ -11,6 +11,7 @@ export interface ProjectItem {
   tags: string[]
   images?: string[]
   githubUrl?: string
+  firmwareUrl?: string
   articleUrl?: string
   paperUrl?: string
   canvaUrl?: string
@@ -258,7 +259,7 @@ export const cvProjects: ProjectItem[] = [
     id: 'smart-holter-monitor',
     title: 'Smart Holter Monitor : PCB Design & Firmware',
     year: '2025',
-    subtitle: '5 Lead ECG | STM32U5 | Product Design | FreeRTOS | IOT | ADS1293',
+    subtitle: '5 Lead ECG |STM32U5| Data buffering & management |Interrupt-driven firmware',
     categories: [
       'Medical Instrumentation',
       'Wearables',
@@ -289,6 +290,7 @@ export const cvProjects: ProjectItem[] = [
       '/images/projects/smart-holter-monitor/ecg.jpg',
     ],
     githubUrl: 'https://github.com/SahanWeerasiri/Smart_Holter_Monitor',
+    firmwareUrl: 'https://github.com/Madusanka20/ECG_Monitor_Project.git',
     articleUrl:
       'https://medium.com/@SPSMadusanka/designing-a-portable-bluetooth-ecg-monitor-from-pcb-design-to-embedded-firmware-7c71705af5b7',
     order: 3,
