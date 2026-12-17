@@ -269,18 +269,19 @@ export const cvProjects: ProjectItem[] = [
     ],
     description: [
       'A holter system using the TI’s medical grade ADS1293 AFE to record and securely send ECG data to the cloud.',
+      'STM32 firmware for ECG acquisition, BLE communication, and low-power operation with Interrupts.',
       '4-layer mixed signal PCB with 2 ground layers, accurate trace widths, via stitching and medical grade components for reliable signal quality.',
-      'Automatic reports and a mobile/web app for real-time ECG review and patient history.',
-      'LSTM-based machine learning model to detect cardiac anomalies.',
+      'Automatic reports and a mobile/web app for ECG review and patient history.',
+      'LSTM based ML model to detect cardiac anomalies.',
     ],
     metrics: [
       { label: 'ECG Leads', value: '5-Lead (ADS1293)' },
       { label: 'MCU', value: 'STM32U5' },
       { label: 'PCB', value: '4-Layer (2 Ground Layers)' },
-      { label: 'System', value: 'FreeRTOS & IoT' },
+      { label: 'Firmware', value: 'BLE & Interrupt Low-Power' },
       { label: 'Intelligence', value: 'LSTM Anomaly Detection' },
     ],
-    tags: ['STM32U5', 'ADS1293', 'FreeRTOS', 'IoT', '4-Layer PCB', 'Via Stitching', 'LSTM', 'ECG'],
+    tags: ['STM32U5', 'ADS1293', 'BLE', 'Interrupts', 'Cloud IoT', '4-Layer PCB', 'Via Stitching', 'LSTM', 'ECG'],
     images: [
       '/images/projects/smart-holter-monitor/3d.jpg',
       '/images/projects/smart-holter-monitor/pcb.jpg',
