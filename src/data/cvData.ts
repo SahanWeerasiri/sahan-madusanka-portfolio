@@ -228,7 +228,12 @@ export const cvProjects: ProjectItem[] = [
     // canvaUrl: 'https://canva.link/h1td35nkyhusalb',
     order: 1,
     images: [
-      '/images/projects/final/image.png'
+      '/images/projects/final/img1.jpeg',
+      '/images/projects/final/img2.jpeg',
+      '/images/projects/final/img3.jpeg',
+      '/images/projects/final/img4.jpeg',
+      '/images/projects/final/img5.jpeg',
+      '/images/projects/final/img6.png'
     ]
   },
   {
@@ -240,7 +245,7 @@ export const cvProjects: ProjectItem[] = [
     description: [
       'Designing a multilayer PCB schematic and layout for a Xilinx Zynq-7000 SoC (XC7Z007S) integrating DDR3 memory and Gigabit Ethernet.',
       'Working on component integration and high-speed interface involving DDR3, RTL8211F Ethernet PHY, and RJ45 magnetics.',
-      'PCB stack-up planning, power distribution, decoupling, grounding, signal-integrity and reduce crosstalk for high-speed digital interfaces with BGA routing.',
+      'PCB stack up planning, power distribution, decoupling, grounding, signal integrity and reduce crosstalk for high-speed digital interfaces with BGA routing.',
     ],
     metrics: [
       { label: 'SoC', value: 'Xilinx Zynq-7000 (XC7Z007S)' },
@@ -502,7 +507,7 @@ export const cvBlogs: BlogItem[] = [
   {
     id: 'zynq-7000-high-speed-pcb-blog',
     title: 'Zynq-7000 High-Speed PCB with Gigabit Ethernet',
-    detail: 'Multilayer PCB stack-up, DDR3 routing, RTL8211F PHY, and signal integrity.',
+    detail: 'Multilayer PCB stack up, DDR3 routing, RTL8211F PHY, and signal integrity.',
     summary:
       'Designing a multilayer PCB schematic and layout for a Xilinx Zynq-7000 SoC (XC7Z007S) integrating DDR3 memory and Gigabit Ethernet, covering BGA routing, decoupling, and crosstalk reduction.',
     thumbnail: '/images/projects/zynq/img.jpeg',
