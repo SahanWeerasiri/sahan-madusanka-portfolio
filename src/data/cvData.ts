@@ -148,7 +148,7 @@ export const cvEducation: EducationItem[] = [
   {
     id: 'uom-biomedical',
     institution: 'University Of Moratuwa - Sri Lanka',
-    degree: 'B.Sc. (Hons) in Electronic and telecommunication Engineering (Biomedical Engineering)',
+    degree: 'B.Sc. (Hons) in Electronic and telecommunication Engineering (Electronic and Biomedical Engineering)',
     period: '2023 - Present',
     location: 'Moratuwa, Sri Lanka',
     status: 'Undergraduate (Final Semester ) CGPA : 3.70',
