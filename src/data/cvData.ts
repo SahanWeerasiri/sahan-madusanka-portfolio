@@ -154,7 +154,6 @@ export const cvEducation: EducationItem[] = [
     location: 'Moratuwa, Sri Lanka',
     status: 'Undergraduate (Final Semester ) CGPA : 3.68 (Provisional)',
     highlights: [
-      'Undergraduate (Final Semester) · CGPA: 3.70',
       'Awarded colors in recognition of excellence in individual swimming performance.',
       'IEEE Engineering in Medicine and Biology Society (EMBS) University Of Moratuwa Branch - Assistant Web Master Year 24/25',
     ],
