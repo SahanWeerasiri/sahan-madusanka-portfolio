@@ -49,9 +49,10 @@ export interface ExperienceItem {
   id: string
   period: string[]
   title: string
-  place: string
+  place?: string
   detail: string
   images: string[]
+  imageFit?: 'cover' | 'contain'
 }
 
 export interface EducationItem {
@@ -151,7 +152,7 @@ export const cvEducation: EducationItem[] = [
     degree: 'B.Sc. (Hons) in Electronic and telecommunication Engineering (Electronic and Biomedical Engineering)',
     period: '2023 - Present',
     location: 'Moratuwa, Sri Lanka',
-    status: 'Undergraduate (Final Semester ) CGPA : 3.70',
+    status: 'Undergraduate (Final Semester ) CGPA : 3.68 (Provisional)',
     highlights: [
       'Undergraduate (Final Semester) · CGPA: 3.70',
       'Awarded colors in recognition of excellence in individual swimming performance.',
@@ -183,6 +184,19 @@ export const cvExperience: ExperienceItem[] = [
   //     'Electronic and Telecommunication Engineering undergraduate at the University of Moratuwa, Sri Lanka, specialising in Electronics and Biomedical Engineering.',
   //   images: [],
   // },
+  {
+    id: 'hardware-pcb-experience',
+    period: ['3 Years'],
+    title: '3 years of experience in electronics hardware design, PCB development.',
+    detail:
+      '3 years of hands-on experience in electronics hardware design and PCB development, including schematic design, component selection, multilayer PCB layout, prototyping and debugging. Practical experience with Altium Designer for mixed signal/high-speed PCB design, layer stack organization, trace length matching, DRC and DFM. Knowledge of analog and digital electronics, RF fundamentals, antenna theory, microcontroller based hardware and power management. Experienced in PCB assembly, SMD soldering, board bring-up and embedded hardware-firmware integration using laboratory instruments such as oscilloscopes, multimeters and logic analyzers, etc.',
+    images: [
+      '/images/experience/handson/WhatsApp%20Image%202026-12-27%20at%2011.59.48.jpeg',
+      '/images/experience/handson/WhatsApp%20Image%202026-12-27%20at%2012.04.18.jpeg',
+      '/images/experience/handson/WhatsApp%20Image%202026-12-27%20at%2012.03.05.jpeg',
+    ],
+    imageFit: 'contain',
+  },
   {
     id: 'monash-research-assistant',
     period: ['November 2025 – June 2026 | On-site Researcher', 'June 2026 – Present | Remote Research Collaborator'],
@@ -746,13 +760,13 @@ export const cvReferences: ReferenceItem[] = [
     email: 'Don.Elvitigala@monash.edu',
   },
   {
-    id: 'ref-dr-rukshani-liyanaarachchi',
-    name: 'Dr. Rukshani Liyanaarachchi',
-    qualifications: 'B.Sc. Eng. Hons. (Moratuwa), M.Eng (UTokyo), Ph.D (UTokyo)',
+    id: 'ref-dr-pranjeevan-kulasingham',
+    name: 'Dr. Pranjeevan Kulasingham',
+    qualifications: 'B.Sc. Eng. (Moratuwa), Ph.D. (University of Maryland, USA)',
     title: 'Senior Lecturer',
-    department: 'Department of Electronic and Telecommunication Engineering, Faculty of Engineering',
+    department: 'Department of Electronic & Telecommunication Engineering, Faculty of Engineering',
     institution: 'University of Moratuwa',
-    location: 'SriLanka',
-    email: 'rukshanil@uom.lk',
+    location: 'Sri Lanka',
+    email: 'pranjeevank@uom.lk',
   },
 ]

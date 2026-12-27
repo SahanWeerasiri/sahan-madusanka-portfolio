@@ -529,8 +529,8 @@ button {
 
 .hero {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 3rem;
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: 2.75rem;
   min-height: auto;
   align-items: center;
 }
@@ -771,21 +771,18 @@ button {
 
 .hero-visual {
   position: relative;
+  width: 100%;
 }
 
 .hero-photo {
   display: block;
   width: 100%;
-  max-height: min(54vh, 480px);
-  object-fit: contain;
+  height: min(76vh, 680px);
+  object-fit: cover;
   object-position: center;
-  background: var(--paper);
-  border-radius: 3px;
-  mix-blend-mode: multiply;
-}
-
-[data-mode="dark"] .hero-photo {
-  mix-blend-mode: normal;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  box-shadow: 0 22px 50px -16px rgba(0, 0, 0, 0.22);
 }
 
 .visual-caption {
@@ -2537,7 +2534,13 @@ a.contact-meta-pill:hover {
   }
 
   .hero-visual {
-    margin-top: 4rem;
+    margin-top: 2.25rem;
+  }
+
+  .hero-photo {
+    height: auto;
+    aspect-ratio: 4 / 5;
+    max-height: 520px;
   }
 
   .hero-actions,
@@ -3247,6 +3250,17 @@ a.contact-meta-pill:hover {
 
 .exp-img-wrap:hover .exp-img {
   transform: scale(1.04);
+}
+
+.exp-img-wrap.exp-img-contain {
+  aspect-ratio: 16 / 10;
+  background: var(--background);
+  padding: 0.35rem;
+}
+
+.exp-img-wrap.exp-img-contain .exp-img {
+  object-fit: contain;
+  object-position: center;
 }
 
 .exp-img-wrap:hover .gallery-overlay-badge {

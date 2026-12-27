@@ -509,9 +509,11 @@ export default function Page() {
                   <span className="achieve-year">{String(index + 1).padStart(2, '0')}</span>
                 </div>
                 <h3 className="exp-title">{item.title}</h3>
-                <p className="exp-place">
-                  <MapPin size={14} /> <span>{item.place}</span>
-                </p>
+                {item.place && (
+                  <p className="exp-place">
+                    <MapPin size={14} /> <span>{item.place}</span>
+                  </p>
+                )}
                 <p className="exp-desc">{item.detail}</p>
                 {item.images?.length > 0 && (
                   <div className="exp-gallery">
@@ -520,7 +522,7 @@ export default function Page() {
                         href={image}
                         target="_blank"
                         rel="noreferrer"
-                        className="exp-img-wrap"
+                        className={`exp-img-wrap ${item.imageFit === 'contain' ? 'exp-img-contain' : ''}`}
                         key={`${item.id}-image-${imageIndex}`}
                         title="View full image"
                       >
