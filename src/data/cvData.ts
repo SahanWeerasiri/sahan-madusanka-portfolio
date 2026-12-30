@@ -413,7 +413,7 @@ export const cvProjects: ProjectItem[] = [
   },
   {
     id: 'analog-ecg-monitor',
-    title: 'Analog ECG Monitor',
+    title: 'Analog Electrocardiogram Acquisition Circuit Design',
     year: '2024',
     subtitle: 'Circuit Design | Higher order filter design | Biosignal Processing | FFT',
     categories: ['Medical Instrumentation', 'Circuit Designing', 'BioSignal Processing'],
@@ -552,7 +552,7 @@ export const cvPublications: PublicationItem[] = [
     detail:
       'Wang, H., Wu, Y., Madusanka, S. P. S., Fang, Z., Zheng, Y., Luo, H., Deng, J., Elvitigala, D. S., & Florian Mueller. ACM, 2026. DOI: 10.1145/3772363.3799269',
     summary:
-      'ACM CHI 2026 Conference in Barcelona , Spain on Human Factors in Computing Systems Demo & Poster Paper Presentations.',
+      'ACM CHI 2026 Conference in Barcelona , Spain. Demo & Poster Paper Presentations.',
     thumbnail: '/images/publications/InBite.jpeg',
     href: 'https://doi.org/10.1145/3772363.3799269',
     venue: 'ACM CHI 2026',
