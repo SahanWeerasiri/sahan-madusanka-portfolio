@@ -1,4 +1,4 @@
-export const projectCategories = ['PCB Designing', 'Circuit Designing', 'Medical Instrumentation', 'Human Computer Interaction (HCI)', 'FPGA', 'Wearables', 'Robotics', 'BioSignal Processing'] as const
+export const projectCategories = ['PCB Designing', 'Circuit Designing', 'Medical Instrumentation', 'Human Computer Interaction (HCI)', 'FPGA', 'Wearables', 'Robotics', 'BioSignal Processing', "Antenna Designing"] as const
 export type ProjectCategory = (typeof projectCategories)[number]
 
 export interface Project {

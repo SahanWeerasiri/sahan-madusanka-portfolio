@@ -157,6 +157,7 @@ export const cvEducation: EducationItem[] = [
     highlights: [
       'Awarded colors in recognition of excellence in individual swimming performance.',
       'IEEE Engineering in Medicine and Biology Society (EMBS) University Of Moratuwa Branch - Assistant Web Master Year 24/25',
+      'Electronic Club Member (2023-2027)'
     ],
   },
   {
@@ -356,7 +357,7 @@ export const cvProjects: ProjectItem[] = [
     title: 'Design and Simulation of Inverted-F Coplanar PCB Antenna',
     year: 'Ongoing',
     subtitle: 'MATLAB | Antenna Toolbox | RF Engineering | Electromagnetic Simulation',
-    categories: ['PCB Designing'],
+    categories: ['Antenna Designing'],
     description: [
       'An inverted-F coplanar PCB antenna for 2.4 GHz wireless applications using MATLAB Antenna Toolbox.',
       'Performing electromagnetic simulations to analyse antenna characteristics, including S11, impedance matching and radiation patterns.',
@@ -374,8 +375,6 @@ export const cvProjects: ProjectItem[] = [
       'RF Engineering',
       'Electromagnetic Simulation',
       '2.4 GHz',
-      'PCB Design',
-      'Gerber',
     ],
     articleUrl: 'https://medium.com/@SPSMadusanka/designing-a-2-4-ghz-pcb-antenna-using-matlab-ab324429d5b0',
     order: 5,
@@ -724,6 +723,14 @@ export const cvLeadership: LeadershipItem[] = [
     period: '2024 / 2025',
     description:
       'Serving as Assistant Web Master for the IEEE Engineering in Medicine and Biology Society (EMBS) University of Moratuwa Student Branch.',
+  },
+  {
+    id: 'electronic-club-member',
+    role: 'Member',
+    organization: 'Electronic Club',
+    chapter: 'University Of Moratuwa - Sri Lanka',
+    period: '2023 - 2027',
+    description: 'Electronic Club Member (2023-2027) at University Of Moratuwa.',
   },
 ]
 
