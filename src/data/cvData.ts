@@ -379,6 +379,10 @@ export const cvProjects: ProjectItem[] = [
     ],
     articleUrl: 'https://medium.com/@SPSMadusanka/designing-a-2-4-ghz-pcb-antenna-using-matlab-ab324429d5b0',
     order: 5,
+    images: [
+      '/images/projects/pcb-antena/a2.jpeg',
+      '/images/projects/pcb-antena/a1.jpeg'
+    ]
   },
   // {
   //   id: 'fpga-hardware-acceleration',
