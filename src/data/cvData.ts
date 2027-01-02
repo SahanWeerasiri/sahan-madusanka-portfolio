@@ -241,9 +241,9 @@ export const cvProjects: ProjectItem[] = [
     // canvaUrl: 'https://canva.link/h1td35nkyhusalb',
     order: 1,
     images: [
+      '/images/projects/final/img3.jpeg',
       '/images/projects/final/img1.jpeg',
       '/images/projects/final/img2.jpeg',
-      '/images/projects/final/img3.jpeg',
       '/images/projects/final/img4.jpeg',
       '/images/projects/final/img5.jpeg',
       '/images/projects/final/img6.png'
@@ -334,6 +334,9 @@ export const cvProjects: ProjectItem[] = [
     tags: ['Analog Circuit Design', 'Mixed-Signal PCB', 'TMUX1111', 'TLV9064', 'ESP32', 'Noise Reduction'],
     images: [
       '/images/projects/chopper-amplifier/diagram.png',
+      '/images/projects/chopper-amplifier/ch3.png',
+      '/images/projects/chopper-amplifier/ch1.png',
+      '/images/projects/chopper-amplifier/ch2.png',
       '/images/projects/chopper-amplifier/3d-view.jpg',
       '/images/projects/chopper-amplifier/copper-layer.jpg',
       '/images/projects/chopper-amplifier/top-layer.jpg',
@@ -343,27 +346,57 @@ export const cvProjects: ProjectItem[] = [
     order: 4,
   },
   {
-    id: 'fpga-hardware-acceleration',
-    title: 'FPGA Hardware Acceleration for Real-Time Signal Processing and Edge AI',
-    year: '2026–2027',
-    subtitle: 'FPGA | Signal Processing | Vivado | Hardware Acceleration',
-    categories: ['FPGA'],
+    id: 'inverted-f-coplanar-pcb-antenna',
+    title: 'Design and Simulation of Inverted-F Coplanar PCB Antenna',
+    year: 'Ongoing',
+    subtitle: 'MATLAB | Antenna Toolbox | RF Engineering | Electromagnetic Simulation',
+    categories: ['PCB Designing'],
     description: [
-      'Building a Zynq-based sensor processing and Edge AI platform using the Digilent Zybo board.',
-      'Real-time signal processing in FPGA hardware and integrate it with the ARM processor using AXI and DMA. FPGA based AI acceleration.',
+      'An inverted-F coplanar PCB antenna for 2.4 GHz wireless applications using MATLAB Antenna Toolbox.',
+      'Performing electromagnetic simulations to analyse antenna characteristics, including S11, impedance matching and radiation patterns.',
+      'Exploring antenna optimization, PCB design and Gerber file generation for wireless hardware applications.',
     ],
     metrics: [
-      { label: 'Board', value: 'Digilent Zybo (Zynq)' },
-      { label: 'Architecture', value: 'ARM + FPGA Hardware' },
-      { label: 'Interconnect', value: 'AXI & DMA' },
-      { label: 'Toolchain', value: 'Vivado' },
+      { label: 'Topology', value: 'Inverted-F Coplanar PCB Antenna' },
+      { label: 'Frequency', value: '2.4 GHz' },
+      { label: 'Toolbox', value: 'MATLAB Antenna Toolbox' },
+      { label: 'Analysis', value: 'S11, Impedance Matching & Radiation Patterns' },
     ],
-    tags: ['FPGA', 'Zynq', 'Digilent Zybo', 'Vivado', 'AXI', 'DMA', 'Signal Processing', 'Edge AI'],
-    articleUrl:
-      'https://medium.com/@SPSMadusanka/exploring-fpga-hardware-acceleration-for-real-time-signal-processing-and-edge-ai-11fc6217673d',
+    tags: [
+      'MATLAB',
+      'Antenna Toolbox',
+      'RF Engineering',
+      'Electromagnetic Simulation',
+      '2.4 GHz',
+      'PCB Design',
+      'Gerber',
+    ],
+    articleUrl: 'https://medium.com/@SPSMadusanka/designing-a-2-4-ghz-pcb-antenna-using-matlab-ab324429d5b0',
     order: 5,
-    images: ['/images/projects/hardware/image.png']
   },
+  // {
+  //   id: 'fpga-hardware-acceleration',
+  //   title: 'FPGA Hardware Acceleration for Real-Time Signal Processing and Edge AI',
+  //   year: '2026–2027',
+  //   subtitle: 'FPGA | Signal Processing | Vivado | Hardware Acceleration',
+  //   categories: ['FPGA'],
+  //   description: [
+  //     'Building a Zynq-based sensor processing and Edge AI platform using the Digilent Zybo board.',
+  //     'Real-time signal processing in FPGA hardware and integrate it with the ARM processor using AXI and DMA. FPGA based AI acceleration.',
+  //   ],
+  //   metrics: [
+  //     { label: 'Board', value: 'Digilent Zybo (Zynq)' },
+  //     { label: 'Architecture', value: 'ARM + FPGA Hardware' },
+  //     { label: 'Interconnect', value: 'AXI & DMA' },
+  //     { label: 'Toolchain', value: 'Vivado' },
+  //   ],
+  //   tags: ['FPGA', 'Zynq', 'Digilent Zybo', 'Vivado', 'AXI', 'DMA', 'Signal Processing', 'Edge AI'],
+  //   articleUrl:
+  //     'https://medium.com/@SPSMadusanka/exploring-fpga-hardware-acceleration-for-real-time-signal-processing-and-edge-ai-11fc6217673d',
+  //   order: 5,
+  //   images: ['/images/projects/hardware/image.png']
+  // },
+
   {
     id: 'inbite-project',
     title: 'InBite: Towards Designing Real-time Configurable Auditory Dining Experience for Each Bite',
@@ -531,17 +564,16 @@ export const cvBlogs: BlogItem[] = [
     order: 3,
   },
   {
-    id: 'fpga-hardware-acceleration-blog',
-    title: 'Exploring FPGA Hardware Acceleration for Real-Time Signal Processing and Edge AI',
-    detail: 'Zynq sensor processing, AXI/DMA integration, and FPGA AI acceleration.',
+    id: 'inverted-f-coplanar-pcb-antenna-blog',
+    title: 'Design and Simulation of Inverted-F Coplanar PCB Antenna',
+    detail: 'MATLAB, Antenna Toolbox, RF Engineering, Electromagnetic Simulation',
     summary:
-      'Building a Zynq-based sensor processing and Edge AI platform using the Digilent Zybo board, integrating real-time FPGA signal processing hardware with the ARM processor via AXI and DMA.',
-    thumbnail: '/images/projects/hardware/image.png',
-    href: 'https://medium.com/@SPSMadusanka/11fc6217673d',
+      'An inverted-F coplanar PCB antenna for 2.4 GHz wireless applications using MATLAB Antenna Toolbox, analysing S11, impedance matching and radiation patterns, PCB design and Gerber file generation.',
+    href: 'https://medium.com/@SPSMadusanka/designing-a-2-4-ghz-pcb-antenna-using-matlab-ab324429d5b0',
     venue: 'Medium',
     badge: 'Technical Blog',
-    readTime: '3 min read',
     order: 4,
+    readTime: '3 min read'
   },
 ]
 
