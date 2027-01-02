@@ -1198,24 +1198,36 @@ export default function Page() {
               <div className="modal-body-section">
                 <span className="modal-section-title">Gallery &amp; Hardware Artifacts</span>
                 <div className="modal-gallery">
-                  {selectedProject.images.map((image, imageIndex) => (
-                    <a
-                      href={image}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="modal-gallery-thumb"
-                      key={`${selectedProject.id}-detail-${imageIndex}`}
-                      title="Click to view full image"
-                    >
-                      <img
-                        src={image}
-                        alt={`${selectedProject.title} detail ${imageIndex + 1}`}
-                      />
-                      <span className="gallery-overlay-badge">
-                        <ExternalLink size={12} />
-                      </span>
-                    </a>
-                  ))}
+                  {selectedProject.images.map((image, imageIndex) => {
+                    const caption = selectedProject.imageCaptions?.[image]
+                    return (
+                      <figure
+                        className="modal-gallery-item"
+                        key={`${selectedProject.id}-detail-${imageIndex}`}
+                      >
+                        <a
+                          href={image}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="modal-gallery-thumb"
+                          title={caption ? `${caption} (Click to view full image)` : 'Click to view full image'}
+                        >
+                          <img
+                            src={image}
+                            alt={caption || `${selectedProject.title} detail ${imageIndex + 1}`}
+                          />
+                          <span className="gallery-overlay-badge">
+                            <ExternalLink size={12} />
+                          </span>
+                        </a>
+                        {caption && (
+                          <figcaption className="modal-gallery-caption">
+                            {caption}
+                          </figcaption>
+                        )}
+                      </figure>
+                    )
+                  })}
                 </div>
               </div>
             )}

@@ -10,6 +10,7 @@ export interface ProjectItem {
   metrics: { label: string; value: string }[]
   tags: string[]
   images?: string[]
+  imageCaptions?: Record<string, string>
   githubUrl?: string
   firmwareUrl?: string
   articleUrl?: string
@@ -142,7 +143,7 @@ export const cvProfile = {
   googleScholar: 'https://scholar.google.com/citations?user=ER6lL2QAAAAJ&hl=en',
   cvUrl: '/CV_Sahan_Madusanka.pdf',
   summary:
-    'Electronic and Telecommunication Engineering : Specializing in Electronics and Biomedical Engineering, with hands on experience in analog and digital electronics, high speed and mixed signal PCB design, embedded firmware development, wearable biomedical devices, and FPGA based digital hardware design. Also strong interest in Human-Computer Interaction (HCI), particularly at the intersection of electronics and human centered technology, with project experience in interactive wearables, haptic systems, and biofeedback devices.',
+    'Electronic Engineer specializing in Embedded Systems and Biomedical Engineering , with hands on experience in analog / digital electronics, high speed , RF and mixed signal PCB design and Bring-up, firmware development, wearable devices, and FPGA based digital hardware design. Also strong interest in Human-Computer Interaction (HCI), particularly at the intersection of electronics and human centered technology, with project experience in interactive wearables, haptic systems, and biofeedback devices.'
 }
 
 export const cvEducation: EducationItem[] = [
@@ -334,13 +335,18 @@ export const cvProjects: ProjectItem[] = [
     tags: ['Analog Circuit Design', 'Mixed-Signal PCB', 'TMUX1111', 'TLV9064', 'ESP32', 'Noise Reduction'],
     images: [
       '/images/projects/chopper-amplifier/diagram.png',
-      '/images/projects/chopper-amplifier/ch3.png',
-      '/images/projects/chopper-amplifier/ch1.png',
-      '/images/projects/chopper-amplifier/ch2.png',
+      '/images/projects/chopper-amplifier/ch3.jpeg',
+      '/images/projects/chopper-amplifier/ch1.jpeg',
+      '/images/projects/chopper-amplifier/ch2.jpeg',
       '/images/projects/chopper-amplifier/3d-view.jpg',
       '/images/projects/chopper-amplifier/copper-layer.jpg',
       '/images/projects/chopper-amplifier/top-layer.jpg',
     ],
+    imageCaptions: {
+      '/images/projects/chopper-amplifier/ch1.jpeg': 'Final output with minimal offset noise and gain',
+      '/images/projects/chopper-amplifier/ch2.jpeg': 'Clock signal from ESP GPIO',
+      '/images/projects/chopper-amplifier/ch3.jpeg': 'LT Spice Simulation',
+    },
     githubUrl: 'https://github.com/Madusanka20/Chopper-Stabilized-Instrumentation-Amplifier',
     articleUrl: 'https://medium.com/@SPSMadusanka/designing-a-chopper-stabilized-instrumentation-amplifier-pcb-e282cb8994ae',
     order: 4,
@@ -742,23 +748,35 @@ export const cvCertifications: CertificationItem[] = [
 ]
 
 export const cvSkills = {
-  hardwarePlatforms: ['STM32', 'FPGA ( Xilinx)', 'nRF', 'Esp32/ Arduino'],
+  hardwarePlatforms: [
+    'STM32',
+    'nRF / Texas Instrument',
+    'FPGA (Xilinx)- Vivado',
+    'Esp32/ Arduino',
+  ],
   developerTools: [
     'Altium PCB Designer',
-    'VS Code',
     'STM32CubeIDE',
-    'SolidWorks ( Basics )',
     'Proteus/ LT Spice',
+    'SolidWorks ( Basics )',
+    'MATLAB',
     'Ansys',
   ],
-  programmingAndHdls: ['Python', 'C/C++', 'HDL ( System Verilog)', 'MATLAB'],
-  other: ['Linux ( Basics )', 'NumPy', 'Latex / Overleaf', 'MS Office'],
+  programmingAndHdls: ['Python & Libraries', 'C/C++', 'HDL ( System Verilog)'],
+  other: [
+    'Antenna Design',
+    'Lab Equipment (Multimeter, Logic Analyzer, Oscilloscope, etc.)',
+    'SMD Soldering',
+    'Version control',
+    'Latex / Overleaf',
+    'MS Office',
+  ],
   interestAreas: [
-    'PCB Designing and Debugging ( High-Speed / RF / Mixed Signal )',
+    'PCB Designing and Debugging ( High-Speed / RF / Mixed Signal/ Flex )',
     'Circuit Designing',
-    'Medical instrumentation , Warables',
+    'Medical instrumentation , Wearables',
     'Human Computer Interaction (HCI)',
-    'IC Designing (ASIC) / FPGA',
+    'FPGA / ASIC',
     'Robotics',
     'BioSignal processing / Medical Imaging',
   ],
@@ -766,16 +784,16 @@ export const cvSkills = {
 
 export const cvCoursework = [
   'Embedded System EN4440',
+  'Analog Circuit Design EN2091',
   'Medical Electronics & Instrumentation BM4111',
+  'Electronic Control System EN4660',
+  'Electronic Circuits and Analysis EN2014',
   'Data Structures and Algorithm CS2023',
   'Intro. telecommunication & Network EN1054',
   'Robotics EN3563',
   'Calculus MA2024 / Linear Algebra MA2034',
-  'Signals & Systems EN2063',
-  'Analog Circuit Design EN2091',
-  'Electronic Control System EN2143',
   'Bio Signal Processing BM4152',
-  'Anotomy & Physiology For Engineers BM1212',
+  'Digital Signal Processing EN3551',
 ]
 
 export const cvLanguages = ['English (Fluent)', 'Sinhala (Native)']

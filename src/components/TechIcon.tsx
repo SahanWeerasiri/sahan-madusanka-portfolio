@@ -518,6 +518,119 @@ export function TechIcon({ name, className = '', size = 16 }: TechIconProps) {
     )
   }
 
+  // 22. Antenna Design / RF
+  if (normalized.includes('antenna')) {
+    return (
+      <svg
+        width={size}
+        height={size}
+        viewBox="0 0 24 24"
+        fill="none"
+        className={className}
+        aria-hidden="true"
+      >
+        <rect x="3" y="3" width="18" height="18" rx="3" fill="#0F4C5C" />
+        <circle cx="12" cy="9" r="1.5" fill="#38BDF8" />
+        <path
+          d="M12 10.5V19M9.5 19H14.5"
+          stroke="#FFFFFF"
+          strokeWidth="1.6"
+          strokeLinecap="round"
+        />
+        <path
+          d="M8.5 12.2A4.8 4.8 0 0 1 8.5 5.8M15.5 5.8A4.8 4.8 0 0 1 15.5 12.2"
+          stroke="#38BDF8"
+          strokeWidth="1.5"
+          strokeLinecap="round"
+        />
+        <path
+          d="M6.2 14.2A7.8 7.8 0 0 1 6.2 3.8M17.8 3.8A7.8 7.8 0 0 1 17.8 14.2"
+          stroke="#7DD3FC"
+          strokeWidth="1.3"
+          strokeLinecap="round"
+        />
+      </svg>
+    )
+  }
+
+  // 23. Lab Equipment (Oscilloscope, Multimeter, Logic Analyzer)
+  if (
+    normalized.includes('lab equipment') ||
+    normalized.includes('oscilloscope') ||
+    normalized.includes('multimeter')
+  ) {
+    return (
+      <svg
+        width={size}
+        height={size}
+        viewBox="0 0 24 24"
+        fill="none"
+        className={className}
+        aria-hidden="true"
+      >
+        <rect x="2.5" y="4.5" width="19" height="15" rx="2.5" fill="#1E293B" />
+        <rect x="4.5" y="6.5" width="11.5" height="9" rx="1.2" fill="#09111E" />
+        <path
+          d="M5.2 11.2H7L8.2 8.2L10.3 14.1L12.1 9.5L13.5 11.2H15.3"
+          stroke="#22D3EE"
+          strokeWidth="1.4"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        <circle cx="18.6" cy="8.5" r="1.2" fill="#94A3B8" />
+        <circle cx="18.6" cy="12.5" r="1.2" fill="#94A3B8" />
+        <rect x="5" y="16.8" width="10.5" height="1.2" rx="0.6" fill="#475569" />
+      </svg>
+    )
+  }
+
+  // 24. SMD Soldering
+  if (normalized.includes('solder')) {
+    return (
+      <svg
+        width={size}
+        height={size}
+        viewBox="0 0 24 24"
+        fill="none"
+        className={className}
+        aria-hidden="true"
+      >
+        <rect x="3" y="3" width="18" height="18" rx="3" fill="#14532D" />
+        {/* PCB Pads */}
+        <rect x="5.5" y="15.5" width="5" height="2.4" rx="0.6" fill="#FBBF24" />
+        <circle cx="10.5" cy="16.7" r="1.3" fill="#E2E8F0" />
+        {/* Soldering Iron */}
+        <path
+          d="M17.8 5.2L19.4 6.8L13.6 12.6L12 11L17.8 5.2Z"
+          fill="#F97316"
+        />
+        <path
+          d="M12 11L13.6 12.6L10.8 15.8L9.6 14.6L12 11Z"
+          fill="#CBD5E1"
+        />
+      </svg>
+    )
+  }
+
+  // 25. Version Control / Git
+  if (normalized.includes('version control') || normalized.includes('git')) {
+    return (
+      <svg
+        width={size}
+        height={size}
+        viewBox="0 0 24 24"
+        fill="none"
+        className={className}
+        aria-hidden="true"
+      >
+        <path
+          d="M21.6 11.1L12.9 2.4C12.4 1.9 11.6 1.9 11.1 2.4L9.3 4.2L11.6 6.5C12.1 6.3 12.8 6.4 13.2 6.9C13.7 7.3 13.8 8 13.6 8.5L15.8 10.7C16.3 10.5 17 10.6 17.5 11.1C18.1 11.7 18.1 12.7 17.5 13.3C16.9 13.9 15.9 13.9 15.3 13.3C14.8 12.8 14.7 12.1 15 11.5L12.9 9.5V15.3C13.1 15.4 13.2 15.5 13.3 15.6C13.9 16.2 13.9 17.2 13.3 17.8C12.7 18.4 11.7 18.4 11.1 17.8C10.5 17.2 10.5 16.2 11.1 15.6C11.3 15.4 11.5 15.3 11.7 15.2V9.4C11.5 9.3 11.3 9.2 11.1 9C10.6 8.5 10.5 7.8 10.8 7.2L8.5 4.9L2.4 11.1C1.9 11.6 1.9 12.4 2.4 12.9L11.1 21.6C11.6 22.1 12.4 22.1 12.9 21.6L21.6 12.9C22.1 12.4 22.1 11.6 21.6 11.1Z"
+          fill="#F05032"
+        />
+      </svg>
+    )
+  }
+
   // Default fallback chip icon (circuited microchip)
   return (
     <svg

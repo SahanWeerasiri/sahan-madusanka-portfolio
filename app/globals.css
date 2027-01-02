@@ -2333,25 +2333,34 @@ a.contact-meta-pill:hover {
 
 .modal-gallery {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
   gap: 0.75rem;
   margin: 0.25rem 0 0;
+  align-items: start;
+}
+
+.modal-gallery-item {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.modal-gallery-item:hover {
+  transform: translateY(-2px);
+  border-color: var(--signal);
 }
 
 .modal-gallery-thumb {
   position: relative;
   display: block;
   height: 140px;
-  border-radius: 8px;
   overflow: hidden;
-  border: 1px solid var(--line);
   background: var(--dark-bg, #0b0f17);
-  transition: transform 0.2s ease, border-color 0.2s ease;
-}
-
-.modal-gallery-thumb:hover {
-  transform: translateY(-2px);
-  border-color: var(--signal);
 }
 
 .modal-gallery-thumb img {
@@ -2363,8 +2372,16 @@ a.contact-meta-pill:hover {
   transition: transform 0.3s ease;
 }
 
-.modal-gallery-thumb:hover img {
+.modal-gallery-item:hover .modal-gallery-thumb img {
   transform: scale(1.05);
+}
+
+.modal-gallery-caption {
+  padding: 0.5rem 0.65rem;
+  font-size: 0.76rem;
+  line-height: 1.4;
+  color: var(--ink-soft);
+  border-top: 1px solid var(--line);
 }
 
 .gallery-overlay-badge {
@@ -3055,6 +3072,7 @@ a.contact-meta-pill:hover {
   display: inline-flex;
   align-items: center;
   gap: 0.75rem;
+  max-width: 100%;
   font-family: var(--font-mono);
   font-size: 13px;
   font-weight: 500;
